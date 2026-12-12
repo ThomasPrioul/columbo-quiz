@@ -1,0 +1,2 @@
+*.wikitext -text
+contenu/sources/*.md -text

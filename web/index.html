@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#172327">
+    <meta name="description" content="Un quiz difficile et hors ligne sur les épisodes de Columbo.">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="icon" href="./icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./styles.css">
+    <title>Encore une question… · Columbo</title>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <a class="brand" href="./" aria-label="Columbo, accueil">
+          <img src="./icon.svg" alt="" width="42" height="42">
+          <span><strong>Columbo</strong><small>Le quiz du lieutenant</small></span>
+        </a>
+        <span id="offline" class="offline">Préparation hors ligne…</span>
+      </header>
+
+      <p id="notice" class="notice" role="alert" hidden></p>
+      <section class="progress" aria-label="Progression">
+        <div class="progress-copy"><span>Votre enquête <span class="progress-separator">·</span> <small id="score"></small></span><strong id="progress-count">0 / 0</strong></div>
+        <div class="progress-track"><span id="progress-bar"></span></div>
+      </section>
+
+      <article id="card" class="card" aria-live="polite">
+        <div class="question-panel">
+          <div class="card-heading">
+            <span id="category" class="tag">Chargement…</span>
+            <span id="episode-label" class="episode-label"></span>
+          </div>
+          <h1 id="question" tabindex="-1">Chargement du dossier…</h1>
+          <div id="image-wrap" class="image-wrap" hidden>
+            <img id="question-image" alt="">
+            <a id="image-credit" class="image-credit" target="_blank" rel="noopener noreferrer" hidden></a>
+          </div>
+          <p id="image-error" role="alert" hidden></p>
+        </div>
+        <div class="answer-panel">
+          <div id="choices" class="choices"></div>
+          <div id="feedback" class="feedback" hidden></div>
+        </div>
+      </article>
+
+      <div class="actions">
+        <button id="skip" class="skip" type="button" disabled>Passer cette question <span aria-hidden="true">→</span></button>
+        <button id="next" class="next" type="button" hidden>Question suivante <span aria-hidden="true">→</span></button>
+      </div>
+
+      <details class="settings">
+        <summary>Options de l'enquête <span aria-hidden="true">⌄</span></summary>
+        <nav class="modes" aria-label="Choisir les questions">
+          <label for="mode">Dossier</label>
+          <select id="mode" disabled>
+            <option>Enquêtes</option>
+            <option>Photos</option>
+            <option>Titres</option>
+            <option>Repères</option>
+            <option>Toutes</option>
+          </select>
+          <button id="review" type="button" disabled>Revoir les erreurs</button>
+        </nav>
+        <p class="spoilers">Attention : mobiles, coupables et dénouements révélés.</p>
+        <footer class="footer">
+          <a href="./credits.md">Wikipédia · CC BY-SA 4.0 · Crédits photos</a>
+          <button id="reset" class="reset" type="button" disabled>Effacer ma progression</button>
+        </footer>
+      </details>
+    </main>
+    <noscript>Ce quiz nécessite JavaScript. Les fiches Markdown restent disponibles dans le dépôt.</noscript>
+    <script src="./app.js" type="module"></script>
+  </body>
+</html>

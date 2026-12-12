@@ -1,0 +1,14 @@
+{
+  "name": "Encore une question… · Columbo",
+  "short_name": "Quiz Columbo",
+  "description": "Un quiz difficile et hors ligne sur les épisodes de Columbo.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#172327",
+  "theme_color": "#172327",
+  "icons": [
+    { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

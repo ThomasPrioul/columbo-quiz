@@ -1,0 +1,9 @@
+[project]
+name = "columbo-cards"
+version = "0.1.0"
+description = "Quiz Columbo hors ligne et compilateur de fiches Wikipédia"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "wikitextparser>=3.0.0",
+]
