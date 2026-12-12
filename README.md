@@ -69,6 +69,8 @@ Les polices et leurs licences SIL Open Font License sont dans `web/fonts/` ;
 elles sont incluses dans le site et disponibles hors ligne. L'application
 utilise directement `web/logo.jpg`.
 Les couleurs, polices et états des composants sont définis dans `web/styles.css`.
+Le thème suit automatiquement la préférence claire ou sombre du système via
+`color-scheme` et `light-dark()`, en conservant les tons chauds dans les deux modes.
 
 ## Application et publication
 
