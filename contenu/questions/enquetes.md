@@ -149,7 +149,7 @@ Les faits hérités de Wikipédia peuvent être corrigés dans les fiches puis i
     "id": "meurtre-mise-en-scene-surdoues-40",
     "episode": 40,
     "categorie": "Scénarios",
-    "question": "Dans le meurtre mis en scène d'« Les Surdoués », qu'est-ce qui déclenche les détonations simulées ?",
+    "question": "Dans la mise en scène du meurtre de l'épisode « Les Surdoués », qu'est-ce qui déclenche les détonations simulées ?",
     "reponse": "Le retour automatique du bras du tourne-disque ferme le circuit des pinces crocodiles et fait éclater des pétards.",
     "choix": [
       "Le retour automatique du bras du tourne-disque ferme le circuit des pinces crocodiles et fait éclater des pétards.",

@@ -58,6 +58,18 @@ Les textes adaptés de Wikipédia sont attribués sous CC BY-SA 4.0 ; les pages
 sources sont archivées dans le site publié. Les images affichent leur attribution
 et leur source. `dist/credits.md` regroupe ces crédits.
 
+## Identité visuelle
+
+L'interface associe fond beige d'imperméable (`#e8e1d3`), fiches de carnet
+(`#f5f2eb`), encre anthracite, olive et accent rouille. Les polices embarquées
+sont des alternatives libres aux caractères évoqués : Archivo Black pour les
+sans-serif grasses étendues, Arimo italique pour Helvetica Neue Oblique, et
+Besley pour Clarendon. Les repères utilisent une police de machine à écrire.
+Les polices et leurs licences SIL Open Font License sont dans `web/fonts/` ;
+elles sont incluses dans le site et disponibles hors ligne. L'application
+utilise directement `web/logo.jpg`.
+Les couleurs, polices et états des composants sont définis dans `web/styles.css`.
+
 ## Application et publication
 
 Le quiz propose les dossiers « Enquêtes », « Photos », titres, repères et toutes

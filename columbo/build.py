@@ -154,6 +154,7 @@ def build(content_dir: Path = CONTENT, media_dir: Path = MEDIA, output_dir: Path
     for asset in WEB.iterdir():
         if asset.is_file() and asset.name != "service-worker.js":
             shutil.copy2(asset, output_dir / asset.name)
+    shutil.copytree(WEB / "fonts", output_dir / "fonts")
     for image in credits.values():
         target = output_dir / "medias" / image["file"]
         target.parent.mkdir(parents=True, exist_ok=True)

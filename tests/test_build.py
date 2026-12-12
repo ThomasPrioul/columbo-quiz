@@ -29,11 +29,17 @@ class BuildTests(unittest.TestCase):
             self.assertTrue((output / "sources" / "Saison_6_de_Columbo.md").is_file())
             self.assertTrue((output / "fiches" / "38.md").is_file())
             self.assertTrue((output / "credits.md").is_file())
+            for name in ("ArchivoBlack-Regular.ttf", "Arimo-Variable.ttf", "Arimo-Italic-Variable.ttf",
+                         "Besley-Variable.ttf", "OFL-ArchivoBlack.txt", "OFL-Arimo.txt", "OFL-Besley.txt"):
+                self.assertTrue((output / "fonts" / name).is_file(), name)
             worker = (output / "service-worker.js").read_text("utf-8")
             self.assertNotIn("__VERSION__", worker)
             self.assertNotIn("__ASSETS__", worker)
             self.assertIn("fiches/38.md", worker)
             self.assertIn("medias/commons-", worker)
+            self.assertIn("fonts/ArchivoBlack-Regular.ttf", worker)
+            self.assertIn("fonts/Arimo-Italic-Variable.ttf", worker)
+            self.assertIn("fonts/Besley-Variable.ttf", worker)
 
     def test_quiz_uses_season_episode_codes_instead_of_broadcast_numbers(self):
         with tempfile.TemporaryDirectory() as temporary:
