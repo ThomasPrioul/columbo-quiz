@@ -141,6 +141,8 @@ h1 { margin: 0; font-family: var(--font-display); font-size: clamp(1.5rem, 3vw, 
 .choice.incorrect .choice-letter { border-color: var(--error); color: var(--error); }
 
 .feedback { margin-top: 14px; padding: 14px 15px; border-left: 3px solid var(--rust); border-radius: 0 4px 4px 0; color: var(--ink); background: light-dark(#e9e3d6, #3c382f); font-size: .9rem; line-height: 1.45; }
+.feedback.correct { border-color: var(--success); background: light-dark(#e1ecdc, #2c402e); }
+.feedback.incorrect { border-color: var(--error); background: light-dark(#f5dfd8, #492e28); }
 .feedback strong { display: block; color: var(--ink); font-size: 1rem; }
 .feedback p { margin: 8px 0; }
 .feedback blockquote { margin: 12px 0; padding-left: 12px; border-left: 1px solid var(--line); font-style: italic; }
