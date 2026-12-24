@@ -60,6 +60,7 @@ function chooseQuestion() {
   byId("card").classList.remove("answered");
   byId("choices").replaceChildren();
   byId("feedback").replaceChildren();
+  byId("feedback").classList.remove("correct", "incorrect");
   byId("feedback").hidden = true;
   byId("next").hidden = true;
   byId("skip").hidden = !current;
@@ -113,7 +114,9 @@ function submitAnswer(selected, answer) {
   }
   if (!correct) selected.classList.add("incorrect");
   const heading = document.createElement("strong");
-  heading.textContent = correct ? "Bien vu, lieutenant." : `La bonne réponse : ${current.reponse}`;
+  heading.textContent = correct
+    ? "✅ Bien vu, lieutenant."
+    : `❌ La bonne réponse : ${current.reponse}`;
   heading.tabIndex = -1;
   const detail = document.createElement("p");
   detail.textContent = current.explication;
@@ -136,6 +139,7 @@ function submitAnswer(selected, answer) {
   summary.textContent = "Voir l'extrait et les sources";
   sources.append(summary, evidence, links);
   byId("feedback").append(heading, detail, sources);
+  byId("feedback").classList.add(correct ? "correct" : "incorrect");
   byId("feedback").hidden = false;
   byId("skip").hidden = true;
   byId("next").hidden = false;
