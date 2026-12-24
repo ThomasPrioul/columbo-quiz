@@ -146,6 +146,7 @@ h1 { margin: 0; font-family: var(--font-title); font-size: clamp(1.5rem, 3vw, 2r
 #image-error { color: var(--error); font-size: .85rem; }
 
 .choices { display: grid; gap: 17px; }
+.choice-hint { margin: 0 0 12px; color: var(--muted); font-size: .9rem; }
 .choice {
   display: flex;
   width: 100%;
@@ -164,6 +165,8 @@ h1 { margin: 0; font-family: var(--font-title); font-size: clamp(1.5rem, 3vw, 2r
   transition: border-color .15s, background .15s;
 }
 .choice:hover:not(:disabled), .choice:focus-visible { border-color: var(--rust); background: light-dark(#f2e7d7, #493b30); }
+.choice[aria-pressed="true"] { border-color: var(--olive); background: light-dark(#e4e9dc, #3c4938); }
+.choice[aria-pressed="true"] .choice-letter { border-color: var(--olive); background: var(--olive); color: var(--notebook); }
 .choice:disabled { opacity: 1; }
 .choice-letter { display: grid; width: 26px; height: 26px; flex: 0 0 26px; place-items: center; border: 1px solid light-dark(#938a7b, #978d7b); border-radius: 3px; color: var(--olive); font-family: var(--font-note); font-size: .75rem; font-weight: 700; }
 .choice.correct { border-color: var(--success); background: light-dark(#e1ecdc, #2c402e); }
@@ -178,8 +181,9 @@ h1 { margin: 0; font-family: var(--font-title); font-size: clamp(1.5rem, 3vw, 2r
 .feedback p { margin: 8px 0; }
 .text-button { padding: 0; border: 0; color: var(--rust); background: none; text-decoration: underline; text-underline-offset: 3px; }
 
-.actions { display: flex; justify-content: flex-end; margin-top: 24px; }
+.actions { display: flex; justify-content: flex-end; gap: 12px; margin-top: 24px; }
 .actions button { display: flex; min-height: 48px; align-items: center; justify-content: space-between; gap: 24px; padding: 12px 18px; border-radius: 9px; font-weight: 700; }
+.actions .skip, .actions #submit { justify-content: center; }
 .skip { border: 2px solid var(--olive); border-bottom-width: 5px; color: var(--olive); background: var(--notebook); }
 .skip:hover { border-color: var(--rust); color: var(--rust); }
 .next { border: 2px solid var(--rust); border-bottom: 5px solid light-dark(#68291f, #a16c5d); color: light-dark(#fffdf8, #24231f); background: var(--rust); }
@@ -231,6 +235,7 @@ dialog blockquote { margin: 20px 0; padding-left: 12px; border-left: 2px solid v
     background: var(--trench);
   }
   .actions button { width: 100%; }
+  .skip-detail { display: none; }
 }
 
 @media (max-height: 700px) and (max-width: 720px) {

@@ -4,8 +4,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from columbo.build import build
-from columbo.corpus import CONTENT, ROOT
+from columbo.build import build, validate_questions
+from columbo.corpus import CONTENT, ROOT, load_episodes
 
 
 class BuildTests(unittest.TestCase):
@@ -22,9 +22,13 @@ class BuildTests(unittest.TestCase):
 
             data = json.loads((output / "data.json").read_text("utf-8"))
             self.assertEqual(len(data["episodes"]), 69)
-            self.assertEqual(len(data["questions"]), 285)
-            self.assertEqual(len({question["id"] for question in data["questions"]}), 285)
-            self.assertEqual(len([question for question in data["questions"] if question["niveau"] == "Enquête"]), 80)
+            self.assertEqual(len(data["questions"]), 297)
+            self.assertEqual(len({question["id"] for question in data["questions"]}), 297)
+            self.assertEqual(len([question for question in data["questions"] if question["niveau"] == "Enquête"]), 92)
+            questions = {question["id"]: question for question in data["questions"]}
+            self.assertEqual(questions["acteur-episodes-cassidy"]["reponse"], ["Édition tragique", "Tout n’est qu’illusion"])
+            self.assertEqual([item["titre"] for item in questions["acteur-episodes-cassidy"]["preuves"]],
+                             ["Édition tragique", "Tout n’est qu’illusion"])
             self.assertFalse((output / "obsolete.txt").exists())
             self.assertTrue((output / "sources" / "Saison_6_de_Columbo.md").is_file())
             self.assertTrue((output / "fiches" / "38.md").is_file())
@@ -70,6 +74,23 @@ class BuildTests(unittest.TestCase):
                 self.assertEqual(len(set(question["choix"])), 4)
                 for choice in question["choix"]:
                     self.assertRegex(choice, r"^S\d{2}E\d{2}$")
+
+    def test_multiple_answers_and_additional_evidence_are_validated(self):
+        episodes = load_episodes()
+        question = {
+            "id": "test-acteur", "episode": 3, "categorie": "Acteurs",
+            "question": "Quels épisodes ?", "reponse": ["A", "B"],
+            "choix": ["A", "B", "C", "D"], "explication": "Explication",
+            "preuve": "Jack Cassidy (Ken Franklin)",
+            "preuves": [{"episode": 22, "texte": "Jack Cassidy (Riley Greenleaf)"}],
+        }
+        validate_questions([question], episodes)
+        for answer in ([], ["A"], ["A", "A"], ["A", "absent"], ["A", 3]):
+            with self.subTest(answer=answer), self.assertRaises(ValueError):
+                validate_questions([question | {"reponse": answer}], episodes)
+        for evidence in ([{"episode": 22, "texte": "texte absent"}], [{"episode": 999, "texte": "Jack Cassidy"}], "invalide"):
+            with self.subTest(evidence=evidence), self.assertRaises(ValueError):
+                validate_questions([question | {"preuves": evidence}], episodes)
 
 
 if __name__ == "__main__":

@@ -31,6 +31,9 @@ node --test tests/*.test.mjs
   justificatifs. Le build vérifie identifiants, réponses, choix, extraits et
   photos. Les faux choix sont inventés ; l'extrait référence le fait source,
   mais ne constitue pas une vérification indépendante de Wikipédia.
+  `reponse` est une chaîne pour un choix unique ou un tableau d'au moins deux
+  choix pour une sélection multiple. `preuve` cite la fiche de `episode` ;
+  `preuves` peut ajouter des objets `episode` / `texte` pour les autres fiches.
 - `media` consulte Commons, conserve auteur, licence et URL source, et n'inclut
   que les licences qu'il peut vérifier. `contenu/medias.md` recense les images
   téléchargées et celles laissées de côté.
@@ -83,6 +86,8 @@ thèmes. Les options et les sources s'ouvrent dans des fenêtres modales ; la
 révision reprend les erreurs du thème en cours, ou de tous les thèmes depuis
 l'accueil. Sur mobile, les réponses et l'action pour passer ou continuer sont
 rapprochées du bas de l'écran lorsque la hauteur disponible le permet.
+Pour une question à réponses multiples, sélectionnez toutes les bonnes réponses
+puis validez : une sélection incomplète ou contenant un intrus est incorrecte.
 La progression est conservée localement ; les anciennes réponses sont
 migrées vers le nouveau format. Le service worker précharge le site, les fiches,
 les archives et les images, et son cache est versionné à chaque build.
