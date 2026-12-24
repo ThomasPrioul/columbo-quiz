@@ -26,7 +26,7 @@
   {
     "id": "intrus-40", "episode": 40, "categorie": "Indices",
     "question": "« Les Surdoués » : quel intrus Columbo trouve-t-il parmi asphalte, cuisine, filer et oncle ?",
-    "reponse": "Asphalte.", "choix": ["Asphalte.", "Cuisine.", "Filer.", "Oncle."],
+    "reponse": "Asphalte.", "choix": ["Asphalte.", "Cuisine.", "Une voisine a vu James Ferris près de la maison de campagne, loin de l'endroit où il est censé avoir été tué.", "Oncle."],
     "explication": "On peut dire cuisine chinoise, filer à l'anglaise et oncle d'Amérique.",
     "preuve": "Columbo répond qu'il s'agit du mot asphalte"
   },
@@ -41,7 +41,7 @@
     "id": "plume-29", "episode": 29, "categorie": "Dénouements",
     "question": "« Eaux troubles » : quel détail déclenche les soupçons de Columbo à l'infirmerie ?",
     "reponse": "Une plume qui ne peut pas venir des oreillers médicaux.",
-    "choix": ["Une plume qui ne peut pas venir des oreillers médicaux.", "Une ordonnance écrite à l'encre rouge.", "Un bracelet médical au mauvais nom.", "Une montre étanche abandonnée au lavabo."],
+    "choix": ["Une plume qui ne peut pas venir des oreillers médicaux.", "Une ordonnance écrite à l'encre rouge.", "Un bracelet médical au mauvais nom.", "Le chimpanzé Petit Jo."],
     "explication": "La plume provient de l'oreiller utilisé pendant le meurtre, pas de l'infirmerie.",
     "preuve": "une plume qu’il a trouvée sur le sol de l’infirmerie car les oreillers médicaux ne sont pas en plumes"
   },
@@ -49,7 +49,7 @@
     "id": "aveu-29", "episode": 29, "categorie": "Dénouements",
     "question": "« Eaux troubles » : quelle annonce de Columbo conduit Hayden à avouer ?",
     "reponse": "Les gants de chirurgie conservent les empreintes à l'intérieur.",
-    "choix": ["Les gants de chirurgie conservent les empreintes à l'intérieur.", "Le capitaine a reconnu son uniforme.", "La chanteuse avait enregistré les menaces.", "Le pianiste a vu le meurtre par le hublot."],
+    "choix": ["Les gants de chirurgie conservent les empreintes à l'intérieur.", "Le capitaine a reconnu son uniforme.", "La chanteuse avait enregistré les menaces.", "Au dilemme du prisonnier."],
     "explication": "Columbo réclame les empreintes de Hayden pour les comparer ; Hayden répond que c'est inutile et avoue.",
     "preuve": "les gants de chirurgie gardent les empreintes à l’intérieur"
   },
@@ -57,7 +57,7 @@
     "id": "photos-coupable-25", "episode": 25, "categorie": "Photos de plateau",
     "question": "Sur cette photo d'« En toute amitié », quel coupable accompagne Columbo ?",
     "reponse": "Mark Halperin.",
-    "choix": ["Mark Halperin.", "Hugh Caldwell.", "Paul Hanlon.", "Nelson Hayward."],
+    "choix": ["Mark Halperin.", "Mickey Spillane, qui joue Alan Mallory.", "Paul Hanlon.", "Nelson Hayward."],
     "explication": "Richard Kiley joue le chef de la police Mark Halperin, complice de Caldwell et meurtrier de sa propre femme.",
     "preuve": "Richard Kiley (Mark Halperin)",
     "image": "Peter Falk Richard Kiley Colombo 1974.JPG"

@@ -67,13 +67,12 @@
             <div id="choices" class="choices"></div>
             <div id="feedback" class="feedback" hidden></div>
           </div>
+          <div class="actions" aria-live="off">
+            <button id="skip" class="skip" type="button" disabled><span>Passer<span class="skip-detail"> cette question</span></span></button>
+            <button id="submit" class="next" type="button" hidden disabled>Valider</button>
+            <button id="next" class="next" type="button" hidden>Question suivante <span aria-hidden="true">→</span></button>
+          </div>
         </article>
-
-        <div class="actions">
-          <button id="skip" class="skip" type="button" disabled><span>Passer<span class="skip-detail"> cette question</span></span></button>
-          <button id="submit" class="next" type="button" hidden disabled>Valider</button>
-          <button id="next" class="next" type="button" hidden>Question suivante <span aria-hidden="true">→</span></button>
-        </div>
       </section>
 
       <dialog id="settings-dialog" aria-labelledby="settings-title">

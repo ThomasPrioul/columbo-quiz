@@ -1,99 +1,64 @@
 # Columbo Cards
 
-Quiz PWA en français : fichiers statiques, JavaScript sans framework et aucune
-API ni serveur d'application au runtime. `dist/` contient le site prêt à publier.
+Columbo Cards est un quiz en français sur la série Columbo, accessible sur ordinateur et mobile.
 
-## Corpus et commandes
+## Lancer le quiz en local
 
-Les sources fournies sont dans `docs/pages wikipedia/` et
-`docs/pages wikipedia/episodes/`, dont les trois épisodes de la saison 6.
-L'environnement Python utilise uv :
+La compilation nécessite Python 3.12+ et [uv](https://docs.astral.sh/uv/).
+Depuis la racine du dépôt, exécutez les commandes suivantes pour compiler et lancer le site :
 
 ```powershell
 uv sync
-uv run python main.py extract
-uv run python main.py media
 uv run python main.py build
-uv run python -m unittest discover -s tests -v
-node --test tests/*.test.mjs
+uv run python -m http.server 8765 --directory dist
 ```
 
-- `extract` parse les modèles avec `wikitextparser`. Il crée une fiche par
-  épisode dans `contenu/episodes/` et conserve chaque export wikitext complet
-  dans `contenu/sources/`, avec son empreinte SHA-256. Les fiches gardent aussi
-  le wikitext exact de leur section d'épisode.
-- Les fiches Markdown sont la source du build : elles ne sont pas réécrites par
-  `build`. Une fiche existante n'est pas écrasée par `extract`. Si tu veux
-  réextraire les sources et remplacer explicitement les fiches, utilise
-  `uv run python main.py extract --overwrite-fiches` : cette action remplace
-  les compléments faits dans ces fiches.
-- `contenu/questions/*.md` contient les QCM narratifs et leurs extraits
-  justificatifs. Le build vérifie identifiants, réponses, choix, extraits et
-  photos. Les faux choix sont inventés ; l'extrait référence le fait source,
-  mais ne constitue pas une vérification indépendante de Wikipédia.
-  `reponse` est une chaîne pour un choix unique ou un tableau d'au moins deux
-  choix pour une sélection multiple. `preuve` cite la fiche de `episode` ;
-  `preuves` peut ajouter des objets `episode` / `texte` pour les autres fiches.
-- `media` consulte Commons, conserve auteur, licence et URL source, et n'inclut
-  que les licences qu'il peut vérifier. `contenu/medias.md` recense les images
-  téléchargées et celles laissées de côté.
-- `build` compile les titres et les repères saison/épisode (`S02E03`) depuis les
-  fiches, ajoute les QCM éditoriaux, puis assemble `dist/`. Une révision
-  éditoriale ne nécessite donc pas de modifier Python ou JavaScript.
-  Les codes suivent les saisons TV originales ; les deux téléfilms précédant la
-  série restent identifiés séparément. Les coffrets DVD regroupent autrement les
-  épisodes à partir de la saison 11.
+Le serveur reste actif dans le terminal et le quiz est accessible à l’adresse <http://127.0.0.1:8765/>.
 
-## Photos et droits
+Dans VS Code, la configuration « Lancer en local » (F5) compile le site, démarre le serveur et ouvre le quiz.
 
-Les portraits Commons ne sont pas automatiquement présentés comme des captures
-de leur épisode. Les images choisies pour les questions visuelles correspondent
-à des photos de plateau Commons identifiées. Les épisodes sans scène adaptée
-sont listés dans `contenu/photos-a-fournir.md`.
+## Jouer
 
-Pour une image fournie localement, ajoute le fichier sous `medias/captures/` et
-une entrée dans `medias/captures.json` avec l'identifiant `capture:NN`, son
-chemin relatif, l'auteur, la licence et sa source. Le build exige des crédits
-non vides. **Détenir un épisode ne donne pas automatiquement le droit de publier
-une capture** ; confirme les droits et documente-les avant de déployer.
+Le quiz propose un parcours par thème ou un parcours réunissant toutes les questions.
 
-Les textes adaptés de Wikipédia sont attribués sous CC BY-SA 4.0 ; les pages
-sources sont archivées dans le site publié. Les images affichent leur attribution
-et leur source. `dist/credits.md` regroupe ces crédits.
+La progression est conservée sur l'appareil et le site peut être utilisé hors ligne après son premier chargement.
 
-## Identité visuelle
+## Crédits
 
-L'interface associe fond beige d'imperméable (`#e8e1d3`), boutons clairs
-(`#f5f2eb`), encre anthracite, olive et accent rouille. Les bordures épaisses
-des boutons et les tons chauds évoquent les graphismes des années 1970.
-Folio BQ Bold Extended est réservée aux titres principaux, en capitales. Arimo
-est utilisée pour les textes et réponses, Besley pour les titres secondaires,
-Archivo Black pour la marque et une police de machine à écrire pour les repères.
-Le nom de l'épisode apparaît en jaune sur fond sombre après la réponse. Les
-polices sont dans `web/fonts/`, incluses dans le site et disponibles hors ligne ;
-les licences SIL Open Font License d'Arimo, Besley et Archivo Black y figurent.
-Les conditions de redistribution de Folio restent à documenter avant publication.
-L'application utilise directement `web/logo.jpg`.
-Les couleurs, polices et états des composants sont définis dans `web/styles.css`.
-Le thème suit automatiquement la préférence claire ou sombre du système via
-`color-scheme` et `light-dark()`, en conservant les tons chauds dans les deux modes.
+Les textes adaptés de Wikipédia sont attribués sous CC BY-SA 4.0 et les pages sources sont incluses au site publié.
 
-## Application et publication
+Les images affichent leur attribution et leur source, et `dist/credits.md` regroupe ces crédits.
 
-L'accueil présente le bilan global et le nombre de bonnes réponses par thème.
-Chaque thème ouvre ses questions ; « Toutes les questions » réunit tous les
-thèmes. Les options et les sources s'ouvrent dans des fenêtres modales ; la
-révision reprend les erreurs du thème en cours, ou de tous les thèmes depuis
-l'accueil. Sur mobile, les réponses et l'action pour passer ou continuer sont
-rapprochées du bas de l'écran lorsque la hauteur disponible le permet.
-Pour une question à réponses multiples, sélectionnez toutes les bonnes réponses
-puis validez : une sélection incomplète ou contenant un intrus est incorrecte.
-La progression est conservée localement ; les anciennes réponses sont
-migrées vers le nouveau format. Le service worker précharge le site, les fiches,
-les archives et les images, et son cache est versionné à chaque build.
+## Fonctionnement technique
 
-Teste avec `uv run python -m http.server 8765 --directory dist`, puis ouvre
-`http://127.0.0.1:8765/`. Il faut HTTP(S) : `file://` ne permet pas le service
-worker. Le workflow `.github/workflows/pages.yml` teste puis publie `dist/` sur
-GitHub Pages lors d'un push sur `master`. Choisis « GitHub Actions » comme
-source Pages dans les paramètres du dépôt.
+Les exports Wikitext des pages Wikipédia à propos de Columbo sont conservés dans `docs/pages wikipedia/` et servent d’entrées à la commande `extract`.
+La query string `?action=raw` a été ajoutée aux URL Wikipédia pour récupérer le source Wikitext des pages.
+Cette commande les analyse avec `wikitextparser`, archive le texte brut dans `contenu/sources/` et crée les fiches d’épisodes dans `contenu/episodes/`.
+Les fiches sont en Markdown, avec un bloc JSON de métadonnées et le texte de l’épisode converti en contenu lisible.
+Le Wikitext original de chaque épisode reste aussi inclus dans sa fiche, et les modifications éditoriales des fiches existantes sont conservées par défaut.
+
+Les questions écrites à la main sont stockées dans `contenu/questions/` sous forme de blocs JSON dans des fichiers Markdown.
+Chaque question porte une catégorie dans le champ `categorie` et des extraits de fiche qui servent de preuves.
+La commande `build` lit les fiches et les questions, génère les questions sur les titres et les repères d’épisodes, puis vérifie leurs identifiants, leurs réponses et leurs preuves.
+Elle rassemble les métadonnées des épisodes, les questions et les crédits des images dans un seul fichier, `dist/data.json`.
+Les thèmes ne sont pas des fichiers JSON séparés : l’application les forme à partir des valeurs de `categorie`.
+
+Le fichier `web/app.js` charge `./data.json`, produit par le build sous `dist/data.json`, puis construit l’accueil et les questions à partir de ces données.
+Les ressources web, les fiches, les sources et les images sont copiées dans `dist/`, que le serveur HTTP local ou l’hébergement statique peut servir directement.
+Le service worker précharge les fichiers générés afin de permettre l’utilisation hors ligne.
+
+```mermaid
+flowchart TD
+    W["Exports Wikitext<br>docs/pages wikipedia/"] --> X["extract<br>columbo/corpus.py"]
+    X --> S["Archives brutes<br>contenu/sources/"]
+    X --> F["Fiches d’épisodes<br>contenu/episodes/"]
+    F --> B["build<br>columbo/build.py"]
+    Q["Questions en Markdown<br>contenu/questions/"] --> B
+    M["Médias et crédits<br>medias/"] --> B
+    WEB["Interface web<br>web/"] --> B
+    B --> D["dist/data.json<br>métadonnées, questions, images"]
+    B --> T["dist/<br>interface, fiches, sources, médias"]
+    D --> A["Navigateur<br>web/app.js"]
+    T --> A
+    A --> C["Thèmes construits depuis categorie"]
+```

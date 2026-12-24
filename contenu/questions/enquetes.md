@@ -1,7 +1,7 @@
 # Enquêtes — premier lot éditorial
 
 Chaque question conserve un extrait justificatif exact de la fiche Markdown.
-Le build remplace aussi un faux choix par une réponse issue d'une question de même catégorie sur un autre épisode, pour rendre les choix moins faciles à écarter.
+Les distracteurs tirés d'autres épisodes sont saisis directement dans les choix de chaque question.
 Les faits hérités de Wikipédia peuvent être corrigés dans les fiches puis ici.
 
 ```json
@@ -16,7 +16,7 @@ Les faits hérités de Wikipédia peuvent être corrigés dans les fiches puis i
       "Une voisine a vu James Ferris près de la maison de campagne, loin de l'endroit où il est censé avoir été tué.",
       "L'horloge du bureau était arrêtée à l'heure du meurtre.",
       "Le journal du jour mentionnait une panne de téléphone dans la ville.",
-      "La secrétaire de Ken avait entendu deux voix sur la ligne."
+      "Une pierre à briquet."
     ],
     "explication": "Ken persuade James d'appeler Joanna depuis la maison de campagne pour faire croire qu'il est au bureau. Mlle La Sanka, une voisine, a vu James sur place et fait chanter Ken.",
     "preuve": "une voisine de la maison de campagne, a été témoin de la présence de James"
@@ -29,7 +29,7 @@ Les faits hérités de Wikipédia peuvent être corrigés dans les fiches puis i
     "reponse": "James veut faire cavalier seul, ce qui révélerait que Ken n'écrit pas les romans qu'ils signent à deux.",
     "choix": [
       "James veut faire cavalier seul, ce qui révélerait que Ken n'écrit pas les romans qu'ils signent à deux.",
-      "James a découvert que Ken avait détourné les revenus de leur maison d'édition.",
+      "500 000 dollars sur un compte familial de tutelle.",
       "James veut épouser Joanna et prendre le contrôle de l'entreprise.",
       "James menace de dénoncer Ken pour le meurtre d'une voisine."
     ],
@@ -46,7 +46,7 @@ Les faits hérités de Wikipédia peuvent être corrigés dans les fiches puis i
       "Une éraflure particulière, provenant d'une bague sertie d'une pierre.",
       "Une trace de poudre, laissée par un revolver.",
       "Une marque d'encre, laissée par un contrat.",
-      "Une brûlure, causée par le flash d'un appareil photo."
+      "La cachette du butin d'un cambriolage."
     ],
     "explication": "Brimmer gifle violemment Lenore, dont la chute contre un coin de table basse est fatale. Columbo remarque ensuite l'éraflure laissée par une bague sertie d'une pierre.",
     "preuve": "Columbo remarque sur la joue de la victime une éraflure particulière, provenant d’une bague sertie d’une pierre."
@@ -59,7 +59,7 @@ Les faits hérités de Wikipédia peuvent être corrigés dans les fiches puis i
     "reponse": "Les deux jumeaux, qui sont en fait complices.",
     "choix": [
       "Les deux jumeaux, qui sont en fait complices.",
-      "Dexter seul, l'animateur culinaire.",
+      "Lisa est la fille de Lauren.",
       "Norman seul, le banquier joueur.",
       "Lisa Chambers, la future épouse de Clifford."
     ],
@@ -76,7 +76,7 @@ Les faits hérités de Wikipédia peuvent être corrigés dans les fiches puis i
     "choix": [
       "Mickey Spillane, qui joue Alan Mallory.",
       "Richard Kiley, qui joue Mark Halperin.",
-      "Martin Landau, qui joue les jumeaux Paris.",
+      "Mark Halperin.",
       "Patrick Macnee, qui joue le capitaine Gibbans."
     ],
     "explication": "La distribution de l'épisode identifie Mickey Spillane dans le rôle de l'auteur Alan Mallory.",
@@ -91,7 +91,7 @@ Les faits hérités de Wikipédia peuvent être corrigés dans les fiches puis i
     "reponse": "Il drogue au préalable le café des passagères, saute en parachute, puis dissimule le parachute et prétend avoir survécu au crash.",
     "choix": [
       "Il drogue au préalable le café des passagères, saute en parachute, puis dissimule le parachute et prétend avoir survécu au crash.",
-      "Il remplace l'avion par un appareil identique et se cache dans le coffre à bagages.",
+      "À lui-même, par la poste.",
       "Il sabote le moteur avant le décollage et quitte l'appareil en bateau.",
       "Il endort les passagères et déclenche un pilote automatique depuis le sol."
     ],
@@ -107,7 +107,7 @@ Les faits hérités de Wikipédia peuvent être corrigés dans les fiches puis i
     "choix": [
       "Mark Halperin, le chef de la police et voisin de Hugh Caldwell.",
       "Hugh Caldwell, le chef de la police et voisin de Mark Halperin.",
-      "Arthur Kennicut, le magnat de la presse.",
+      "Mickey Spillane, qui joue Alan Mallory.",
       "Adrian Carsini, l'œnologue."
     ],
     "explication": "La distribution donne Richard Kiley dans le rôle de Mark Halperin. La photo Commons le légende également comme Commissioner Halperin.",
@@ -123,7 +123,7 @@ Les faits hérités de Wikipédia peuvent être corrigés dans les fiches puis i
     "choix": [
       "Le capitaine Gibbans, à bord du paquebot.",
       "Le détective privé Eye Brimmer.",
-      "Le général Martin Hollister.",
+      "Mark Halperin.",
       "L'éditeur Riley Greenleaf."
     ],
     "explication": "La distribution de l'épisode identifie Patrick Macnee comme le capitaine Gibbans.",
@@ -139,7 +139,7 @@ Les faits hérités de Wikipédia peuvent être corrigés dans les fiches puis i
     "choix": [
       "Il endort son invité, enregistre un match de base-ball et le rembobine pour faire croire qu'ils l'ont regardé ensemble.",
       "Il diffuse un faux bulletin météo pour prétendre être à l'extérieur.",
-      "Il demande à son agent de se faire passer pour lui au studio.",
+      "Une écoute privée prouve qu'il a téléphoné pendant le match.",
       "Il retarde toutes les horloges de la maison d'une heure."
     ],
     "explication": "Le résumé mentionne le somnifère dans la boisson de son ami et le magnétoscope utilisé pour rejouer le match.",
@@ -154,7 +154,7 @@ Les faits hérités de Wikipédia peuvent être corrigés dans les fiches puis i
     "choix": [
       "Le retour automatique du bras du tourne-disque ferme le circuit des pinces crocodiles et fait éclater des pétards.",
       "Un minuteur caché dans le dictionnaire déclenche un magnétophone.",
-      "La porte qui claque actionne une arme à feu placée dans le couloir.",
+      "Observateur envoyé par la police locale.",
       "Un membre du club fait sonner deux fois la cloche de l'entrée."
     ],
     "explication": "Le résumé détaille le mécanisme : le retour du bras du tourne-disque provoque l'éclatement des pétards par les pinces crocodiles.",

@@ -1,0 +1,13 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Lancer en local",
+      "type": "pwa-chrome",
+      "request": "launch",
+      "url": "http://127.0.0.1:8765/",
+      "webRoot": "${workspaceFolder}/dist",
+      "preLaunchTask": "Build et servir en local"
+    }
+  ]
+}

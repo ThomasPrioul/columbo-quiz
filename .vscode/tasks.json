@@ -1,0 +1,45 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Build du site",
+      "type": "process",
+      "command": "uv",
+      "args": ["run", "python", "main.py", "build"],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Serveur local",
+      "type": "process",
+      "command": "uv",
+      "args": ["run", "python", "-m", "http.server", "8765", "--directory", "dist"],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "isBackground": true,
+      "problemMatcher": {
+        "pattern": {
+          "regexp": "."
+        },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": "^Serving HTTP on",
+          "endsPattern": "^Serving HTTP on .* port 8765"
+        }
+      }
+    },
+    {
+      "label": "Build et servir en local",
+      "dependsOn": ["Build du site", "Serveur local"],
+      "dependsOrder": "sequence",
+      "problemMatcher": []
+    }
+  ]
+}

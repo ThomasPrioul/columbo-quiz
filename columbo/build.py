@@ -69,37 +69,6 @@ def validate_questions(questions: list[dict], episodes: list[dict]) -> None:
                 raise ValueError(f"{label} : extrait complémentaire absent de la fiche Markdown")
 
 
-def reuse_episode_distractors(questions: list[dict]) -> None:
-    seed = Random(19710916)
-    by_category: dict[str, list[dict]] = {}
-    for question in questions:
-        if question.get("niveau") == "Enquête" and isinstance(question.get("reponse"), str):
-            by_category.setdefault(question["categorie"], []).append(question)
-
-    for question in questions:
-        answer = question.get("reponse")
-        choices = question.get("choix")
-        if (question.get("niveau") != "Enquête" or question.get("categorie") == "Vrai / faux"
-                or not isinstance(answer, str) or not isinstance(choices, list)):
-            continue
-
-        answer_key = normal(answer)
-        candidates = {}
-        for source in by_category.get(question["categorie"], []):
-            value = source["reponse"].strip()
-            if (source["episode"] != question["episode"] and len(value) <= 180
-                    and not value.isdecimal() and normal(value) != answer_key):
-                candidates.setdefault(normal(value), value)
-        if not candidates or any(normal(choice) in candidates for choice in choices):
-            continue
-
-        wrong_indices = [index for index, choice in enumerate(choices) if normal(choice) != answer_key]
-        available = [value for key, value in candidates.items()
-                     if all(normal(choice) != key for choice in choices)]
-        if wrong_indices and available:
-            choices[seed.choice(wrong_indices)] = seed.choice(available)
-
-
 def questions_from_markdown(episodes: list[dict], content_dir: Path = CONTENT) -> list[dict]:
     seed = Random(19710915)
     questions = []
@@ -139,7 +108,6 @@ def questions_from_markdown(episodes: list[dict], content_dir: Path = CONTENT) -
             for item in items:
                 questions.append(item | {"niveau": "Enquête"})
     validate_questions(questions, episodes)
-    reuse_episode_distractors(questions)
     by_number = {episode["numero"]: episode for episode in episodes}
     for question in questions:
         episode = by_number[question["episode"]]
