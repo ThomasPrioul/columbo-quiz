@@ -63,13 +63,15 @@
             <p id="image-error" role="alert" hidden></p>
           </div>
           <div class="answer-panel">
+            <p id="choice-hint" class="choice-hint" hidden>Sélectionnez toutes les bonnes réponses, puis validez.</p>
             <div id="choices" class="choices"></div>
             <div id="feedback" class="feedback" hidden></div>
           </div>
         </article>
 
         <div class="actions">
-          <button id="skip" class="skip" type="button" disabled>Passer cette question <span aria-hidden="true">→</span></button>
+          <button id="skip" class="skip" type="button" disabled><span>Passer<span class="skip-detail"> cette question</span></span></button>
+          <button id="submit" class="next" type="button" hidden disabled>Valider</button>
           <button id="next" class="next" type="button" hidden>Question suivante <span aria-hidden="true">→</span></button>
         </div>
       </section>
@@ -93,8 +95,7 @@
           <h2 id="sources-title">Extrait et sources</h2>
           <form method="dialog"><button class="dialog-close" aria-label="Fermer">×</button></form>
         </div>
-        <blockquote id="source-evidence"></blockquote>
-        <p><a id="source-wikipedia" target="_blank" rel="noopener noreferrer">Source Wikipédia</a> · <a id="source-fiche">Fiche Markdown (hors ligne)</a></p>
+        <div id="source-evidence"></div>
       </dialog>
     </main>
     <noscript>Ce quiz nécessite JavaScript. Les fiches Markdown restent disponibles dans le dépôt.</noscript>

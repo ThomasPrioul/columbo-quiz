@@ -58,5 +58,12 @@ export function shuffled(items, random = Math.random) {
     const swap = Math.floor(random() * (index + 1));
     [result[index], result[swap]] = [result[swap], result[index]];
   }
+
   return result;
+}
+
+export function answersMatch(answer, selected) {
+  const answers = Array.isArray(answer) ? answer : [answer];
+  return selected.length === answers.length && new Set(selected).size === answers.length
+    && selected.every((choice) => answers.includes(choice));
 }

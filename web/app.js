@@ -1,9 +1,10 @@
-import { STORAGE_KEY, readProgress, questionsInCategory, questionStats, pendingQuestions, shuffled } from "./quiz.mjs";
+import { STORAGE_KEY, readProgress, questionsInCategory, questionStats, pendingQuestions, shuffled, answersMatch } from "./quiz.mjs";
 
 const byId = (id) => document.getElementById(id);
 let quiz;
 let current;
 let submitted = false;
+let selectedChoices = new Set();
 let progress = {};
 let queue = [];
 let reviewing = false;
@@ -122,12 +123,16 @@ function startSession(review = false) {
 function chooseQuestion() {
   current = queue.pop();
   submitted = false;
+  selectedChoices = new Set();
   byId("card").classList.remove("answered");
   byId("choices").replaceChildren();
   byId("feedback").replaceChildren();
   byId("feedback").classList.remove("correct", "incorrect");
   byId("feedback").hidden = true;
   byId("next").hidden = true;
+  byId("submit").hidden = true;
+  byId("submit").disabled = true;
+  byId("choice-hint").hidden = true;
   byId("skip").hidden = !current;
   byId("image-wrap").hidden = true;
   byId("image-credit").hidden = true;
@@ -144,6 +149,9 @@ function chooseQuestion() {
   }
   byId("category").textContent = current.categorie;
   byId("question").textContent = current.question;
+  const multiple = Array.isArray(current.reponse);
+  byId("choice-hint").hidden = !multiple;
+  byId("submit").hidden = !multiple;
   const image = current.image ? quiz.images[current.image] : null;
   if (image) {
     byId("image-wrap").hidden = false;
@@ -163,34 +171,63 @@ function chooseQuestion() {
     const text = document.createElement("span");
     text.textContent = choice;
     button.append(letter, text);
-    button.addEventListener("click", () => submitAnswer(button, choice));
+    if (multiple) button.setAttribute("aria-pressed", "false");
+    button.addEventListener("click", () => {
+      if (!multiple) {
+        submitAnswer([choice]);
+        return;
+      }
+      if (selectedChoices.has(choice)) selectedChoices.delete(choice);
+      else selectedChoices.add(choice);
+      button.setAttribute("aria-pressed", String(selectedChoices.has(choice)));
+      byId("submit").disabled = selectedChoices.size === 0;
+    });
     byId("choices").append(button);
   });
   byId("question").focus();
 }
 
-function submitAnswer(selected, answer) {
+function submitAnswer(selected) {
   if (!current || submitted) return;
   submitted = true;
-  const correct = answer === current.reponse;
+  const answers = Array.isArray(current.reponse) ? current.reponse : [current.reponse];
+  const correct = answersMatch(current.reponse, selected);
   byId("card").classList.add("answered");
   for (const button of byId("choices").querySelectorAll(".choice")) {
     button.disabled = true;
-    if (button.lastElementChild.textContent === current.reponse) button.classList.add("correct");
+    const choice = button.lastElementChild.textContent;
+    if (answers.includes(choice)) button.classList.add("correct");
+    else if (selected.includes(choice)) button.classList.add("incorrect");
   }
-  if (!correct) selected.classList.add("incorrect");
   const heading = document.createElement("strong");
   heading.textContent = correct
     ? "✅ Bien vu, lieutenant."
-    : `❌ La bonne réponse : ${current.reponse}`;
+    : `❌ ${answers.length > 1 ? "Les bonnes réponses" : "La bonne réponse"} : ${answers.join(" ; ")}`;
   heading.tabIndex = -1;
   const detail = document.createElement("p");
   detail.textContent = current.explication;
-  byId("source-evidence").textContent = current.preuve;
   const episode = quiz.episodes.find((item) => item.numero === current.episode);
+  const evidenceItems = [{ texte: current.preuve, source: current.source, fiche: current.fiche, titre: episode.fr }, ...(current.preuves ?? [])];
+  byId("source-evidence").replaceChildren(...evidenceItems.map((evidence) => {
+    const section = document.createElement("section");
+    const title = document.createElement("strong");
+    title.textContent = evidence.titre;
+    const quote = document.createElement("blockquote");
+    quote.textContent = evidence.texte;
+    const links = document.createElement("p");
+    const source = document.createElement("a");
+    source.href = evidence.source;
+    source.target = "_blank";
+    source.rel = "noopener noreferrer";
+    source.textContent = "Source Wikipédia";
+    const fiche = document.createElement("a");
+    fiche.href = `./${evidence.fiche}`;
+    fiche.textContent = "Fiche Markdown (hors ligne)";
+    links.append(source, " · ", fiche);
+    section.append(title, quote, links);
+    return section;
+  }));
   byId("episode-label").textContent = `${episode.repere} · ${episode.fr}`;
-  byId("source-wikipedia").href = current.source;
-  byId("source-fiche").href = `./${current.fiche}`;
   const sources = document.createElement("button");
   sources.type = "button";
   sources.className = "text-button";
@@ -201,6 +238,8 @@ function submitAnswer(selected, answer) {
   byId("feedback").classList.add(correct ? "correct" : "incorrect");
   byId("feedback").hidden = false;
   byId("skip").hidden = true;
+  byId("submit").hidden = true;
+  byId("choice-hint").hidden = true;
   byId("next").hidden = false;
   progress[current.id] = { correct, attempts: (progress[current.id]?.attempts || 0) + 1 };
   saveProgress();
@@ -214,6 +253,9 @@ byId("question-image").addEventListener("error", () => {
 });
 byId("next").addEventListener("click", chooseQuestion);
 byId("skip").addEventListener("click", chooseQuestion);
+byId("submit").addEventListener("click", () => {
+  if (selectedChoices.size) submitAnswer([...selectedChoices]);
+});
 window.addEventListener("hashchange", showRoute);
 byId("settings-open").addEventListener("click", () => byId("settings-dialog").showModal());
 for (const id of ["settings-dialog", "sources-dialog"]) {

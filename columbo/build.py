@@ -35,7 +35,7 @@ def validate_questions(questions: list[dict], episodes: list[dict]) -> None:
         episode = by_number.get(question.get("episode"))
         if episode is None:
             raise ValueError(f"{label} : épisode inconnu")
-        for key in ("categorie", "question", "reponse", "explication", "preuve"):
+        for key in ("categorie", "question", "explication", "preuve"):
             if not isinstance(question.get(key), str) or not question[key].strip():
                 raise ValueError(f"{label} : texte {key} manquant")
         choices = question.get("choix")
@@ -45,10 +45,59 @@ def validate_questions(questions: list[dict], episodes: list[dict]) -> None:
             raise ValueError(f"{label} : deux ou quatre choix distincts requis")
         if len(choices) == 2 and set(choices) != {"Vrai", "Faux"}:
             raise ValueError(f"{label} : les choix binaires doivent être Vrai / Faux")
-        if question["reponse"] not in choices:
-            raise ValueError(f"{label} : la réponse doit figurer dans les choix")
+        answer = question.get("reponse")
+        if isinstance(answer, str):
+            answers = [answer]
+        elif isinstance(answer, list) and len(answer) >= 2 and all(isinstance(item, str) for item in answer):
+            answers = answer
+        else:
+            raise ValueError(f"{label} : réponse invalide")
+        if len(set(answers)) != len(answers) or not all(item in choices for item in answers):
+            raise ValueError(f"{label} : les réponses doivent être distinctes et figurer dans les choix")
         if normal(question["preuve"]) not in normal(episode["texte"]):
             raise ValueError(f"{label} : extrait justificatif absent de la fiche Markdown")
+        extra_evidence = question.get("preuves", [])
+        if not isinstance(extra_evidence, list):
+            raise ValueError(f"{label} : extraits complémentaires invalides")
+        for evidence in extra_evidence:
+            if not isinstance(evidence, dict):
+                raise ValueError(f"{label} : extrait complémentaire invalide")
+            evidence_episode = by_number.get(evidence.get("episode"))
+            text = evidence.get("texte")
+            if (evidence_episode is None or not isinstance(text, str) or not text.strip()
+                    or normal(text) not in normal(evidence_episode["texte"])):
+                raise ValueError(f"{label} : extrait complémentaire absent de la fiche Markdown")
+
+
+def reuse_episode_distractors(questions: list[dict]) -> None:
+    seed = Random(19710916)
+    by_category: dict[str, list[dict]] = {}
+    for question in questions:
+        if question.get("niveau") == "Enquête" and isinstance(question.get("reponse"), str):
+            by_category.setdefault(question["categorie"], []).append(question)
+
+    for question in questions:
+        answer = question.get("reponse")
+        choices = question.get("choix")
+        if (question.get("niveau") != "Enquête" or question.get("categorie") == "Vrai / faux"
+                or not isinstance(answer, str) or not isinstance(choices, list)):
+            continue
+
+        answer_key = normal(answer)
+        candidates = {}
+        for source in by_category.get(question["categorie"], []):
+            value = source["reponse"].strip()
+            if (source["episode"] != question["episode"] and len(value) <= 180
+                    and not value.isdecimal() and normal(value) != answer_key):
+                candidates.setdefault(normal(value), value)
+        if not candidates or any(normal(choice) in candidates for choice in choices):
+            continue
+
+        wrong_indices = [index for index, choice in enumerate(choices) if normal(choice) != answer_key]
+        available = [value for key, value in candidates.items()
+                     if all(normal(choice) != key for choice in choices)]
+        if wrong_indices and available:
+            choices[seed.choice(wrong_indices)] = seed.choice(available)
 
 
 def questions_from_markdown(episodes: list[dict], content_dir: Path = CONTENT) -> list[dict]:
@@ -90,10 +139,21 @@ def questions_from_markdown(episodes: list[dict], content_dir: Path = CONTENT) -
             for item in items:
                 questions.append(item | {"niveau": "Enquête"})
     validate_questions(questions, episodes)
+    reuse_episode_distractors(questions)
+    by_number = {episode["numero"]: episode for episode in episodes}
     for question in questions:
-        episode = next(item for item in episodes if item["numero"] == question["episode"])
+        episode = by_number[question["episode"]]
         question["source"] = episode["source"]
         question["fiche"] = episode["fiche"]
+        if "preuves" in question:
+            question["preuves"] = [
+                evidence | {
+                    "source": by_number[evidence["episode"]]["source"],
+                    "fiche": by_number[evidence["episode"]]["fiche"],
+                    "titre": by_number[evidence["episode"]]["fr"],
+                }
+                for evidence in question["preuves"]
+            ]
     return questions
 
 

@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 
 import {
-  STORAGE_KEY, filteredQuestions, pendingQuestions, questionStats, questionsInCategory, readProgress, shuffled,
+  STORAGE_KEY, answersMatch, filteredQuestions, pendingQuestions, questionStats, questionsInCategory, readProgress, shuffled,
 } from "../web/quiz.mjs";
 
 function storage(initial = {}) {
@@ -60,4 +60,13 @@ test("shuffles a copy with deterministic Fisher–Yates boundaries", () => {
   const values = [1, 2, 3, 4];
   assert.deepEqual(shuffled(values, () => 0), [2, 3, 4, 1]);
   assert.deepEqual(values, [1, 2, 3, 4]);
+});
+
+test("requires exactly all correct choices, regardless of selection order", () => {
+  assert.equal(answersMatch(["A", "B"], ["B", "A"]), true);
+  assert.equal(answersMatch(["A", "B"], ["A"]), false);
+  assert.equal(answersMatch(["A", "B"], ["A", "B", "C"]), false);
+  assert.equal(answersMatch(["A", "B"], ["A", "A"]), false);
+  assert.equal(answersMatch("A", ["A"]), true);
+  assert.equal(answersMatch("A", ["B"]), false);
 });

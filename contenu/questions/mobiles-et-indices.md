@@ -279,7 +279,7 @@ pas une certification externe de l'exactitude de Wikipédia.
   },
   {
     "id": "premiere-rencontre-44", "episode": 44, "categorie": "Première rencontre",
-    "question": "« Jeu de mots » : quelle maladresse de Mason est relevée lors de son premier échange avec Columbo ?",
+    "question": "« Jeu de mots » : quelle possible anomalie scénaristique est relevée lors du premier échange entre Mason et Columbo ?",
     "reponse": "Il l'appelle « lieutenant » avant que Columbo se présente.",
     "choix": ["Il l'appelle « lieutenant » avant que Columbo se présente.", "Il décrit l'arme avant de voir la scène.", "Il connaît l'heure exacte avant le médecin légiste.", "Il reconnaît la victime avant de voir son visage."],
     "explication": "La fiche présente ce détail comme une incohérence de dialogue, pas comme une preuve finale du meurtre.",

@@ -1,7 +1,7 @@
 # Enquêtes — premier lot éditorial
 
 Chaque question conserve un extrait justificatif exact de la fiche Markdown.
-Les faux choix sont inventés ; ils ne sont pas des faits sur les épisodes.
+Le build remplace aussi un faux choix par une réponse issue d'une question de même catégorie sur un autre épisode, pour rendre les choix moins faciles à écarter.
 Les faits hérités de Wikipédia peuvent être corrigés dans les fiches puis ici.
 
 ```json
