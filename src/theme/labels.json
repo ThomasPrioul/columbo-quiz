@@ -1,0 +1,48 @@
+{
+  "app": {
+    "title": "Encore une question… · Columbo",
+    "short_name": "Quiz Columbo",
+    "description": "Un quiz difficile et hors ligne sur les épisodes de Columbo.",
+    "brand_name": "Columbo",
+    "brand_tagline": "Le quiz du lieutenant",
+    "brand_home": "Columbo, accueil",
+    "noscript": "Ce quiz nécessite JavaScript. Les fiches Markdown restent disponibles dans le dépôt."
+  },
+  "home": {
+    "eyebrow": "Le quiz du lieutenant",
+    "title": "À quel point êtes-vous incollable sur Columbo\u00a0?",
+    "intro": "Choisissez un dossier et poursuivez votre enquête, question après question.",
+    "load_failed": "Le dossier n'a pas pu être ouvert."
+  },
+  "quiz": {
+    "progress_title": "Votre enquête",
+    "loading_question": "Chargement du dossier…",
+    "category_done_title": "Dossier parcouru",
+    "image_alt": "Photo de plateau : identifiez le personnage désigné dans la question.",
+    "image_error": "Photo indisponible. Passez cette question sans l'enregistrer."
+  },
+  "feedback": {
+    "correct": [
+      "[Bien vu|Exact|Parfait], lieutenant."
+    ],
+    "incorrect": [
+      "La bonne réponse : {answers}"
+    ],
+    "incorrect_multiple": [
+      "Les bonnes réponses : {answers}"
+    ]
+  },
+  "sources": {
+    "link": "Source Wikipédia",
+    "document": "Fiche Markdown (hors ligne)"
+  },
+  "settings": {
+    "title": "Options de l'enquête",
+    "warning": "Attention : mobiles, coupables et dénouements révélés.",
+    "credits": "Wikipédia · CC BY-SA 4.0 · Crédits photos"
+  },
+  "errors": {
+    "route_not_found": "Ce dossier est introuvable. Choisissez un thème sur la page d'accueil.",
+    "data_status": "Impossible de charger le dossier ({status})."
+  }
+}

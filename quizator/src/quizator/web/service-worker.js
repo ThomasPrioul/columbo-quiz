@@ -1,5 +1,5 @@
-const CACHE = `columbo-${new URL(self.registration.scope).pathname}-__VERSION__`;
-const PREFIX = `columbo-${new URL(self.registration.scope).pathname}-`;
+const CACHE = `__APP_ID__-${new URL(self.registration.scope).pathname}-__VERSION__`;
+const PREFIX = `__APP_ID__-${new URL(self.registration.scope).pathname}-`;
 const ASSETS = __ASSETS__;
 
 self.addEventListener("install", (event) => {

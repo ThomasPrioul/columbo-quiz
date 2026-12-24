@@ -1,0 +1,43 @@
+/* Imperméable, carnet de notes et cigare : jetons du thème Columbo. */
+:root {
+  --color-background: light-dark(#e8e1d3, #24231f);
+  --color-surface: light-dark(#f5f2eb, #2e2d28);
+  --color-text: light-dark(#1e2022, #eee8dc);
+  --color-muted: light-dark(#53584f, #bbbcae);
+  --color-secondary: light-dark(#454d3f, #bdc5aa);
+  --color-accent: light-dark(#943a2b, #eea08b);
+  --color-accent-shadow: light-dark(#68291f, #a16c5d);
+  --color-accent-hover: light-dark(#762d22, #f5b5a3);
+  --color-on-accent: light-dark(#fffdf8, #24231f);
+  --color-rule: light-dark(#2b353e, #b2bdc5);
+  --color-line: light-dark(#a89d89, #807867);
+  --color-track: light-dark(#c8bead, #514c40);
+  --color-success: light-dark(#36573d, #afd0a5);
+  --color-success-background: light-dark(#e1ecdc, #2c402e);
+  --color-error: light-dark(#8e3027, #f1a08f);
+  --color-error-background: light-dark(#f5dfd8, #492e28);
+  --color-notice-background: light-dark(#f6e5df, #492e28);
+  --color-feedback-background: light-dark(#e9e3d6, #3c382f);
+  --color-image-background: light-dark(#e5dfd3, #25241f);
+  --color-choice-background: light-dark(#fffdf8, #35342e);
+  --color-choice-border: light-dark(#a79e8e, #807767);
+  --color-choice-shadow: light-dark(#867b69, #a49b88);
+  --color-choice-hover: light-dark(#f2e7d7, #493b30);
+  --color-choice-selected: light-dark(#e4e9dc, #3c4938);
+  --color-choice-letter-border: light-dark(#938a7b, #978d7b);
+  --color-context-text: #f2cf50;
+  --color-context-background: #282821;
+  --color-backdrop: #171612aa;
+  --font-title: "Folio", "Arial Black", sans-serif;
+  --font-display: "Besley", Georgia, serif;
+  --font-brand: "Archivo Black", "Arial Black", sans-serif;
+  --font-body: "Arimo", Arial, sans-serif;
+  --font-mono: "Courier New", monospace;
+}
+
+h1 { text-transform: uppercase; }
+
+.brand strong {
+  letter-spacing: -.05em;
+  text-transform: uppercase;
+}

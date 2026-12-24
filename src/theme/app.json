@@ -1,0 +1,9 @@
+{
+  "id": "columbo",
+  "lang": "fr",
+  "icon": { "src": "logo.jpg", "sizes": "236x277", "type": "image/jpeg" },
+  "theme_color": { "light": "#e8e1d3", "dark": "#24231f" },
+  "stylesheets": ["css/fonts.css", "css/theme.css"],
+  "binary_choices": ["Vrai", "Faux"],
+  "credits": "credits.md"
+}

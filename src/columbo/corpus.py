@@ -5,10 +5,10 @@ from pathlib import Path
 from urllib.parse import quote
 
 import wikitextparser as wtp
+from quizator import fenced, json_blocks, write_text
 
-ROOT = Path(__file__).resolve().parents[1]
-SOURCES = ROOT / "docs" / "pages wikipedia"
-CONTENT = ROOT / "contenu"
+from .paths import CONTENT, SOURCES
+
 LICENSE = "https://creativecommons.org/licenses/by-sa/4.0/"
 ORDINALS = (
     "première deuxième troisième quatrième cinquième sixième septième huitième "
@@ -105,16 +105,6 @@ def readable(value: str) -> str:
     )
 
 
-def fenced(text: str, language: str) -> str:
-    fence = "`" * max(3, max((len(run) + 1 for run in re.findall(r"`+", text)), default=0))
-    return f"{fence}{language}\n{text}\n{fence}\n"
-
-
-def write_text(path: Path, text: str) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(text, encoding="utf-8", newline="\n")
-
-
 def extract(source_dir: Path = SOURCES, content_dir: Path = CONTENT, overwrite: bool = False) -> None:
     index = catalogue((source_dir / "Liste_des_épisodes_de_Columbo.wikitext").read_text("utf-8"))
     seen = set()
@@ -167,10 +157,6 @@ def extract(source_dir: Path = SOURCES, content_dir: Path = CONTENT, overwrite: 
     print(f"{len(pages)} pages archivées, {len(seen)} épisodes, {preserved} fiches existantes préservées.")
 
 
-def json_blocks(text: str) -> list:
-    return [json.loads(match) for match in re.findall(r"(?m)^```json\r?\n(.*?)^```[ \t]*$", text, re.S)]
-
-
 def load_episodes(content_dir: Path = CONTENT) -> list[dict]:
     episodes = []
     for path in sorted((content_dir / "episodes").glob("*.md")):
@@ -191,5 +177,5 @@ def load_episodes(content_dir: Path = CONTENT) -> list[dict]:
         episodes.append(info | {"texte": body, "fiche": f"fiches/{path.name}"})
     numbers = [episode["numero"] for episode in episodes]
     if len(numbers) != 69 or set(numbers) != set(range(1, 70)):
-        raise ValueError("69 fiches uniques (01 à 69) sont requises. Exécuter d'abord main.py extract.")
+        raise ValueError("69 fiches uniques (01 à 69) sont requises. Exécuter d'abord « uv run columbo extract ».")
     return sorted(episodes, key=lambda item: item["numero"])

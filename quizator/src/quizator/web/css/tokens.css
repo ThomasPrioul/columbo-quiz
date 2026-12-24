@@ -1,0 +1,43 @@
+/* Jetons par défaut. Une application les redéfinit dans la feuille de style de son thème. */
+@layer quizator {
+  :root {
+    color-scheme: light dark;
+    --color-background: light-dark(#eef0f3, #1d2025);
+    --color-surface: light-dark(#f8f9fb, #262a31);
+    --color-text: light-dark(#1d2025, #e9ecf1);
+    --color-muted: light-dark(#596170, #aab2bf);
+    --color-secondary: light-dark(#3d4a5c, #b7c3d4);
+    --color-accent: light-dark(#2457a6, #8fb4ef);
+    --color-accent-shadow: light-dark(#173d78, #5d7fb5);
+    --color-accent-hover: light-dark(#1c4787, #a9c6f4);
+    --color-on-accent: light-dark(#ffffff, #1d2025);
+    --color-rule: light-dark(#2b323d, #b5bdc9);
+    --color-line: light-dark(#a3aab6, #6b7380);
+    --color-track: light-dark(#cdd2da, #424955);
+    --color-success: light-dark(#2f6b3f, #a6d4ae);
+    --color-success-background: light-dark(#e0efe3, #263b2b);
+    --color-error: light-dark(#9a2f2f, #f0a3a3);
+    --color-error-background: light-dark(#f6e0e0, #452828);
+    --color-notice-background: light-dark(#f6e0e0, #452828);
+    --color-feedback-background: light-dark(#e6e9ee, #30353d);
+    --color-image-background: light-dark(#e3e6eb, #23272d);
+    --color-choice-background: light-dark(#ffffff, #2c3038);
+    --color-choice-border: light-dark(#a3aab6, #6b7380);
+    --color-choice-shadow: light-dark(#7d8594, #8d95a3);
+    --color-choice-hover: light-dark(#e3ebf7, #2f3b4e);
+    --color-choice-selected: light-dark(#e2e7ee, #36404d);
+    --color-choice-letter-border: light-dark(#8d95a3, #8d95a3);
+    --color-context-text: #f5f7fa;
+    --color-context-background: #2b323d;
+    --color-backdrop: #11141aaa;
+    --radius-control: 9px;
+    --radius-box: 4px;
+    --radius-small: 3px;
+    --font-title: system-ui, sans-serif;
+    --font-display: Georgia, serif;
+    --font-brand: system-ui, sans-serif;
+    --font-body: system-ui, sans-serif;
+    --font-mono: ui-monospace, "Courier New", monospace;
+    font-family: var(--font-body);
+  }
+}

@@ -6,10 +6,11 @@ from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
 import wikitextparser as wtp
+from quizator import write_text
 
-from .corpus import CONTENT, ROOT, SOURCES, filenames, write_text
+from .corpus import filenames
+from .paths import CONTENT, MEDIA, SOURCES
 
-MEDIA = ROOT / "medias"
 EXTRA = {"Mickey Spillane Columbo 1974.JPG", "Patrick Macnee Columbo 1975.JPG"}
 AUTHOR_OVERRIDES = {
     # Commons' file page credits Sannse, but lacks the structured Information template.

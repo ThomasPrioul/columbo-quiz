@@ -9,7 +9,7 @@ Depuis la racine du dépôt, exécutez les commandes suivantes pour compiler et 
 
 ```powershell
 uv sync
-uv run python main.py build
+uv run columbo build
 uv run python -m http.server 8765 --directory dist
 ```
 
@@ -31,34 +31,36 @@ Les images affichent leur attribution et leur source, et `dist/credits.md` regro
 
 ## Fonctionnement technique
 
-Les exports Wikitext des pages Wikipédia à propos de Columbo sont conservés dans `docs/pages wikipedia/` et servent d’entrées à la commande `extract`.
+Le quiz repose sur quizator, un moteur de quiz générique décrit dans [quizator/README.md](quizator/README.md), et le code propre à Columbo se trouve dans `src/`.
+Les exports Wikitext des pages Wikipédia à propos de Columbo sont conservés dans `docs/pages wikipedia/` et servent d’entrées à la commande `uv run columbo extract`.
 La query string `?action=raw` a été ajoutée aux URL Wikipédia pour récupérer le source Wikitext des pages.
 Cette commande les analyse avec `wikitextparser`, archive le texte brut dans `contenu/sources/` et crée les fiches d’épisodes dans `contenu/episodes/`.
 Les fiches sont en Markdown, avec un bloc JSON de métadonnées et le texte de l’épisode converti en contenu lisible.
 Le Wikitext original de chaque épisode reste aussi inclus dans sa fiche, et les modifications éditoriales des fiches existantes sont conservées par défaut.
 
 Les questions écrites à la main sont stockées dans `contenu/questions/` sous forme de blocs JSON dans des fichiers Markdown.
-Chaque question porte une catégorie dans le champ `categorie` et des extraits de fiche qui servent de preuves.
+Chaque question porte une catégorie dans le champ `category` et des extraits de fiche qui servent de preuves.
 La commande `build` lit les fiches et les questions, génère les questions sur les titres et les repères d’épisodes, puis vérifie leurs identifiants, leurs réponses et leurs preuves.
 Elle rassemble les métadonnées des épisodes, les questions et les crédits des images dans un seul fichier, `dist/data.json`.
-Les thèmes ne sont pas des fichiers JSON séparés : l’application les forme à partir des valeurs de `categorie`.
+Les thèmes ne sont pas des fichiers JSON séparés : l’application les forme à partir des valeurs de `category`.
 
-Le fichier `web/app.js` charge `./data.json`, produit par le build sous `dist/data.json`, puis construit l’accueil et les questions à partir de ces données.
+Le fichier `quizator/src/quizator/web/js/app.js` charge `./data.json`, produit par le build sous `dist/data.json`, puis construit l’accueil et les questions à partir de ces données.
 Les ressources web, les fiches, les sources et les images sont copiées dans `dist/`, que le serveur HTTP local ou l’hébergement statique peut servir directement.
 Le service worker précharge les fichiers générés afin de permettre l’utilisation hors ligne.
 
 ```mermaid
 flowchart TD
-    W["Exports Wikitext<br>docs/pages wikipedia/"] --> X["extract<br>columbo/corpus.py"]
+    W["Exports Wikitext<br>docs/pages wikipedia/"] --> X["extract<br>src/columbo/corpus.py"]
     X --> S["Archives brutes<br>contenu/sources/"]
     X --> F["Fiches d’épisodes<br>contenu/episodes/"]
-    F --> B["build<br>columbo/build.py"]
+    F --> B["build<br>src/columbo/build.py"]
     Q["Questions en Markdown<br>contenu/questions/"] --> B
     M["Médias et crédits<br>medias/"] --> B
-    WEB["Interface web<br>web/"] --> B
+    TH["Thème Columbo<br>src/theme/"] --> B
+    WEB["Interface web<br>quizator/src/quizator/web/"] --> B
     B --> D["dist/data.json<br>métadonnées, questions, images"]
     B --> T["dist/<br>interface, fiches, sources, médias"]
-    D --> A["Navigateur<br>web/app.js"]
+    D --> A["Navigateur<br>app.js"]
     T --> A
-    A --> C["Thèmes construits depuis categorie"]
+    A --> C["Thèmes construits depuis category"]
 ```

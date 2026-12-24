@@ -1,17 +1,19 @@
-export const STORAGE_KEY = "columbo-quiz-progression-v2";
-const LEGACY_STORAGE_KEY = "columbo-quiz-answered-v1";
+export function storageKeys(appId) {
+  return { current: `${appId}-quiz-progression-v2`, legacy: `${appId}-quiz-answered-v1` };
+}
 
-export function readProgress(storage) {
-  const raw = storage.getItem(STORAGE_KEY);
+export function readProgress(storage, appId) {
+  const keys = storageKeys(appId);
+  const raw = storage.getItem(keys.current);
   if (raw === null) {
-    const legacy = storage.getItem(LEGACY_STORAGE_KEY);
+    const legacy = storage.getItem(keys.legacy);
     if (legacy === null) return {};
     const ids = JSON.parse(legacy);
     if (!Array.isArray(ids) || !ids.every((id) => typeof id === "string" && /^[a-z0-9-]+$/.test(id))) {
       throw new Error("Ancienne progression illisible.");
     }
     const migrated = Object.fromEntries([...new Set(ids)].map((id) => [id, { correct: false, attempts: 1 }]));
-    storage.setItem(STORAGE_KEY, JSON.stringify(migrated));
+    storage.setItem(keys.current, JSON.stringify(migrated));
     return migrated;
   }
   const data = JSON.parse(raw);
@@ -27,15 +29,8 @@ export function readProgress(storage) {
   return data;
 }
 
-export function filteredQuestions(questions, mode) {
-  if (mode === "Toutes") return questions;
-  if (mode === "Enquêtes") return questions.filter((question) => question.niveau === "Enquête");
-  if (mode === "Photos") return questions.filter((question) => Boolean(question.image));
-  return questions.filter((question) => question.categorie === mode);
-}
-
 export function questionsInCategory(questions, category) {
-  return category === null ? questions : questions.filter((question) => question.categorie === category);
+  return category === null ? questions : questions.filter((question) => question.category === category);
 }
 
 export function questionStats(questions, progress) {
@@ -66,4 +61,12 @@ export function answersMatch(answer, selected) {
   const answers = Array.isArray(answer) ? answer : [answer];
   return selected.length === answers.length && new Set(selected).size === answers.length
     && selected.every((choice) => answers.includes(choice));
+}
+
+export function labelFormatter(labels) {
+  return (key, values = {}) => {
+    const text = key.split(".").reduce((node, part) => node?.[part], labels);
+    if (typeof text !== "string") throw new Error(`Label introuvable : ${key}`);
+    return text.replace(/\{(\w+)\}/g, (placeholder, name) => (Object.hasOwn(values, name) ? String(values[name]) : placeholder));
+  };
 }

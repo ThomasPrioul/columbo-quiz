@@ -1,6 +1,15 @@
-import { STORAGE_KEY, readProgress, questionsInCategory, questionStats, pendingQuestions, shuffled, answersMatch } from "./quiz.mjs";
+import { storageKeys, readProgress, questionsInCategory, questionStats, pendingQuestions, shuffled, answersMatch, labelFormatter } from "./quiz.mjs";
+import { phraseGenerator } from "./phrases.mjs";
 
 const byId = (id) => document.getElementById(id);
+const config = JSON.parse(byId("quizator-config").textContent);
+const t = labelFormatter(config.labels);
+const feedbackPhrases = {
+  correct: phraseGenerator(config.labels.feedback.correct),
+  incorrect: phraseGenerator(config.labels.feedback.incorrect),
+  incorrectMultiple: phraseGenerator(config.labels.feedback.incorrect_multiple),
+};
+const STORAGE_KEY = storageKeys(config.id).current;
 let quiz;
 let current;
 let submitted = false;
@@ -19,10 +28,10 @@ function warn(message, error) {
 }
 
 try {
-  progress = readProgress(localStorage);
+  progress = readProgress(localStorage, config.id);
 } catch (error) {
   storageAvailable = false;
-  warn("Progression illisible ou stockage inaccessible. Cette partie reste en mémoire ; utilisez « Effacer ma progression » pour réinitialiser.", error);
+  warn(t("errors.storage_unreadable"), error);
 }
 
 function pool() {
@@ -33,7 +42,7 @@ function updateProgress() {
   const selected = pool();
   const { seen, correct, total } = questionStats(selected, progress);
   byId("progress-count").textContent = `${seen} / ${total}`;
-  byId("score").textContent = `${correct} résolues · ${total - seen} nouvelles`;
+  byId("score").textContent = t("quiz.score", { correct, new: total - seen });
   byId("progress-bar").style.width = `${total ? 100 * seen / total : 0}%`;
   byId("review").disabled = pendingQuestions(onQuizPage ? selected : quiz.questions, progress, true).length === 0;
 }
@@ -45,10 +54,10 @@ function routeFor(review, selectedCategory) {
 
 function updateHome() {
   const { total, seen, correct } = questionStats(quiz.questions, progress);
-  byId("overall-score").textContent = `${correct} / ${total} réussies`;
-  byId("overall-detail").textContent = `${seen} vues · ${total - seen} nouvelles`;
+  byId("overall-score").textContent = t("home.overall_score", { correct, total });
+  byId("overall-detail").textContent = t("home.overall_detail", { seen, new: total - seen });
   byId("play-all").hidden = false;
-  const categories = [...new Set(quiz.questions.map((question) => question.categorie))].sort((a, b) => a.localeCompare(b, "fr"));
+  const categories = [...new Set(quiz.questions.map((question) => question.category))].sort((a, b) => a.localeCompare(b, config.lang));
   const cards = categories.map((name) => {
     const stats = questionStats(questionsInCategory(quiz.questions, name), progress);
     const link = document.createElement("a");
@@ -57,7 +66,7 @@ function updateHome() {
     const title = document.createElement("strong");
     title.textContent = name;
     const count = document.createElement("span");
-    count.textContent = `${stats.correct} / ${stats.total} réussies`;
+    count.textContent = t("home.category_score", stats);
     const arrow = document.createElement("span");
     arrow.className = "category-arrow";
     arrow.setAttribute("aria-hidden", "true");
@@ -79,20 +88,20 @@ function showRoute() {
   if ((parts[0] === "question" || parts[0] === "revision") && parts[1] === "category" && parts.length === 3) {
     try {
       selectedCategory = decodeURIComponent(parts[2]);
-      quizRoute = quiz.questions.some((question) => question.categorie === selectedCategory);
+      quizRoute = quiz.questions.some((question) => question.category === selectedCategory);
     } catch (error) {
       console.error("Adresse de catégorie invalide.", error);
     }
   }
   if (!quizRoute && location.hash && location.hash !== "#accueil") {
-    warn("Ce dossier est introuvable. Choisissez un thème sur la page d'accueil.");
+    warn(t("errors.route_not_found"));
   }
   onQuizPage = quizRoute;
   category = quizRoute ? selectedCategory : null;
   byId("home").hidden = quizRoute;
   byId("quiz-page").hidden = !quizRoute;
   if (quizRoute) {
-    byId("current-mode").textContent = category ?? "Toutes les questions";
+    byId("current-mode").textContent = category ?? t("quiz.all_questions");
     startSession(parts[0] === "revision");
   } else {
     updateHome();
@@ -108,7 +117,7 @@ function saveProgress() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
     } catch (error) {
       storageAvailable = false;
-      warn("Sauvegarde impossible sur cet appareil. La partie continue, mais cette progression sera perdue à la fermeture.", error);
+      warn(t("errors.storage_save"), error);
     }
   }
   updateProgress();
@@ -137,31 +146,29 @@ function chooseQuestion() {
   byId("image-wrap").hidden = true;
   byId("image-credit").hidden = true;
   byId("image-error").hidden = true;
-  byId("episode-label").textContent = "";
+  byId("context-label").textContent = "";
   updateProgress();
   if (!current) {
-    byId("category").textContent = reviewing ? "Révision terminée" : "Dossier parcouru";
-    byId("question").textContent = reviewing
-      ? "Fin de la révision. Vous pouvez reprendre les erreurs restantes."
-      : "Toutes les questions de ce thème ont été vues. Révisez vos erreurs ou choisissez un autre thème.";
+    byId("category").textContent = t(reviewing ? "quiz.review_done_title" : "quiz.category_done_title");
+    byId("question").textContent = t(reviewing ? "quiz.review_done" : "quiz.category_done");
     byId("question").focus();
     return;
   }
-  byId("category").textContent = current.categorie;
+  byId("category").textContent = current.category;
   byId("question").textContent = current.question;
-  const multiple = Array.isArray(current.reponse);
+  const multiple = Array.isArray(current.answer);
   byId("choice-hint").hidden = !multiple;
   byId("submit").hidden = !multiple;
   const image = current.image ? quiz.images[current.image] : null;
   if (image) {
     byId("image-wrap").hidden = false;
     byId("image-credit").hidden = false;
-    byId("question-image").alt = "Photo de plateau : identifiez le personnage désigné dans la question.";
+    byId("question-image").alt = t("quiz.image_alt");
     byId("question-image").src = `./medias/${image.file}`;
     byId("image-credit").href = image.source;
-    byId("image-credit").textContent = `${image.author} · ${image.license} · Source et licence`;
+    byId("image-credit").textContent = t("quiz.image_credit", image);
   }
-  shuffled(current.choix).forEach((choice, index) => {
+  shuffled(current.choices).forEach((choice, index) => {
     const button = document.createElement("button");
     button.className = "choice";
     button.type = "button";
@@ -187,11 +194,44 @@ function chooseQuestion() {
   byId("question").focus();
 }
 
+function feedbackHeading(correct, answers) {
+  if (correct) return t("feedback.correct_prefix") + feedbackPhrases.correct();
+  const phrase = answers.length > 1 ? feedbackPhrases.incorrectMultiple : feedbackPhrases.incorrect;
+  return t("feedback.incorrect_prefix") + phrase({ answers: answers.join(t("feedback.answers_separator")) });
+}
+
+function sourceSection(source) {
+  const section = document.createElement("section");
+  const title = document.createElement("strong");
+  title.textContent = source.title;
+  const quote = document.createElement("blockquote");
+  quote.textContent = source.excerpt;
+  const links = [];
+  if (source.url) {
+    const link = document.createElement("a");
+    link.href = source.url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.textContent = t("sources.link");
+    links.push(link);
+  }
+  if (source.document) {
+    const localLink = document.createElement("a");
+    localLink.href = `./${source.document}`;
+    localLink.textContent = t("sources.document");
+    links.push(localLink);
+  }
+  const paragraph = document.createElement("p");
+  links.forEach((link, index) => paragraph.append(...(index ? [" · ", link] : [link])));
+  section.append(title, quote, paragraph);
+  return section;
+}
+
 function submitAnswer(selected) {
   if (!current || submitted) return;
   submitted = true;
-  const answers = Array.isArray(current.reponse) ? current.reponse : [current.reponse];
-  const correct = answersMatch(current.reponse, selected);
+  const answers = Array.isArray(current.answer) ? current.answer : [current.answer];
+  const correct = answersMatch(current.answer, selected);
   byId("card").classList.add("answered");
   for (const button of byId("choices").querySelectorAll(".choice")) {
     button.disabled = true;
@@ -200,41 +240,23 @@ function submitAnswer(selected) {
     else if (selected.includes(choice)) button.classList.add("incorrect");
   }
   const heading = document.createElement("strong");
-  heading.textContent = correct
-    ? "✅ Bien vu, lieutenant."
-    : `❌ ${answers.length > 1 ? "Les bonnes réponses" : "La bonne réponse"} : ${answers.join(" ; ")}`;
+  heading.textContent = feedbackHeading(correct, answers);
   heading.tabIndex = -1;
   const detail = document.createElement("p");
-  detail.textContent = current.explication;
-  const episode = quiz.episodes.find((item) => item.numero === current.episode);
-  const evidenceItems = [{ texte: current.preuve, source: current.source, fiche: current.fiche, titre: episode.fr }, ...(current.preuves ?? [])];
-  byId("source-evidence").replaceChildren(...evidenceItems.map((evidence) => {
-    const section = document.createElement("section");
-    const title = document.createElement("strong");
-    title.textContent = evidence.titre;
-    const quote = document.createElement("blockquote");
-    quote.textContent = evidence.texte;
-    const links = document.createElement("p");
-    const source = document.createElement("a");
-    source.href = evidence.source;
-    source.target = "_blank";
-    source.rel = "noopener noreferrer";
-    source.textContent = "Source Wikipédia";
-    const fiche = document.createElement("a");
-    fiche.href = `./${evidence.fiche}`;
-    fiche.textContent = "Fiche Markdown (hors ligne)";
-    links.append(source, " · ", fiche);
-    section.append(title, quote, links);
-    return section;
-  }));
-  byId("episode-label").textContent = `${episode.repere} · ${episode.fr}`;
-  const sources = document.createElement("button");
-  sources.type = "button";
-  sources.className = "text-button";
-  sources.textContent = "Voir l'extrait et les sources";
-  sources.setAttribute("aria-haspopup", "dialog");
-  sources.addEventListener("click", () => byId("sources-dialog").showModal());
-  byId("feedback").append(heading, detail, sources);
+  detail.textContent = current.explanation;
+  byId("context-label").textContent = current.context ?? "";
+  const sources = current.sources ?? [];
+  byId("source-evidence").replaceChildren(...sources.map(sourceSection));
+  byId("feedback").append(heading, detail);
+  if (sources.length) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "text-button";
+    button.textContent = t("feedback.show_sources");
+    button.setAttribute("aria-haspopup", "dialog");
+    button.addEventListener("click", () => byId("sources-dialog").showModal());
+    byId("feedback").append(button);
+  }
   byId("feedback").classList.add(correct ? "correct" : "incorrect");
   byId("feedback").hidden = false;
   byId("skip").hidden = true;
@@ -248,8 +270,8 @@ function submitAnswer(selected) {
 
 byId("question-image").addEventListener("error", () => {
   byId("image-error").hidden = false;
-  byId("image-error").textContent = "Photo indisponible. Passez cette question sans l'enregistrer.";
-  console.error("Photo indisponible :", byId("question-image").src);
+  byId("image-error").textContent = t("quiz.image_error");
+  console.error("Image indisponible :", byId("question-image").src);
 });
 byId("next").addEventListener("click", chooseQuestion);
 byId("skip").addEventListener("click", chooseQuestion);
@@ -273,13 +295,13 @@ byId("review").addEventListener("click", () => {
   else location.hash = route;
 });
 byId("reset").addEventListener("click", () => {
-  if (!quiz || !confirm("Effacer toutes les réponses déjà données sur cet appareil ?")) return;
+  if (!quiz || !confirm(t("settings.reset_confirm"))) return;
   try {
     localStorage.removeItem(STORAGE_KEY);
     storageAvailable = true;
     byId("notice").hidden = true;
   } catch (error) {
-    warn("Le stockage reste inaccessible ; seule la progression en mémoire est réinitialisée.", error);
+    warn(t("errors.storage_reset"), error);
   }
   progress = {};
   saveProgress();
@@ -292,7 +314,7 @@ byId("reset").addEventListener("click", () => {
 
 async function prepareOffline() {
   if (!("serviceWorker" in navigator)) {
-    byId("offline").textContent = "Mode hors ligne non pris en charge";
+    byId("offline").textContent = t("offline.unsupported");
     return;
   }
   let reloading = false;
@@ -308,7 +330,7 @@ async function prepareOffline() {
     function observe(worker) {
       worker.addEventListener("statechange", () => {
         if (worker.state === "redundant") {
-          byId("offline").textContent = "Préchargement interrompu : rechargez en ligne";
+          byId("offline").textContent = t("offline.interrupted");
         }
       });
     }
@@ -317,26 +339,26 @@ async function prepareOffline() {
       if (registration.installing) observe(registration.installing);
     });
     await navigator.serviceWorker.ready;
-    byId("offline").textContent = "Disponible hors ligne";
+    byId("offline").textContent = t("offline.ready");
   } catch (error) {
-    byId("offline").textContent = "Mode hors ligne indisponible";
-    warn("Impossible de préparer le mode hors ligne. Le quiz reste utilisable en ligne.", error);
+    byId("offline").textContent = t("offline.unavailable");
+    warn(t("errors.offline"), error);
   }
 }
 
 async function init() {
   try {
     const response = await fetch("./data.json");
-    if (!response.ok) throw new Error(`Impossible de charger le dossier (${response.status}).`);
+    if (!response.ok) throw new Error(t("errors.data_status", { status: response.status }));
     quiz = await response.json();
-    if (quiz.schema !== 1 || !Array.isArray(quiz.questions) || !quiz.questions.length) {
-      throw new Error("Version de données invalide. Rechargez le site.");
+    if (quiz.schema !== 2 || !Array.isArray(quiz.questions) || !quiz.questions.length) {
+      throw new Error(t("errors.data_schema"));
     }
     for (const id of ["reset", "skip"]) byId(id).disabled = false;
     showRoute();
     await prepareOffline();
   } catch (error) {
-    byId("overall-score").textContent = "Le dossier n'a pas pu être ouvert.";
+    byId("overall-score").textContent = t("home.load_failed");
     warn(error.message, error);
   }
 }

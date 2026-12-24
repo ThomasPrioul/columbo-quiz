@@ -4,7 +4,8 @@ from pathlib import Path
 
 import wikitextparser as wtp
 
-from columbo.corpus import SOURCES, catalogue, extract, readable
+from columbo.corpus import catalogue, extract, readable
+from columbo.paths import SOURCES
 
 
 class CorpusTests(unittest.TestCase):

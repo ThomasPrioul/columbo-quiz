@@ -21,9 +21,10 @@ jobs:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v6
       - run: uv sync --frozen
+      - run: uv run python -m unittest discover -s quizator/tests -v
       - run: uv run python -m unittest discover -s tests -v
-      - run: node --test tests/*.test.mjs
-      - run: uv run python main.py build
+      - run: node --test quizator/tests/
+      - run: uv run columbo build
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

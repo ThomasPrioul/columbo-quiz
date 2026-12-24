@@ -5,7 +5,7 @@
       "label": "Build du site",
       "type": "process",
       "command": "uv",
-      "args": ["run", "python", "main.py", "build"],
+      "args": ["run", "columbo", "build"],
       "options": {
         "cwd": "${workspaceFolder}"
       },

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="{{ app.lang }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="{{ app.theme_color.light }}" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="{{ app.theme_color.dark }}" media="(prefers-color-scheme: dark)">
+    <meta name="description" content="{{ labels.app.description }}">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="icon" href="./{{ app.icon.src }}" type="{{ app.icon.type }}">
+    <link rel="stylesheet" href="./css/tokens.css">
+    <link rel="stylesheet" href="./css/base.css">
+    <link rel="stylesheet" href="./css/buttons.css">
+    <link rel="stylesheet" href="./css/layout.css">
+    <link rel="stylesheet" href="./css/home.css">
+    <link rel="stylesheet" href="./css/quiz.css">
+    <link rel="stylesheet" href="./css/choices.css">
+    <link rel="stylesheet" href="./css/feedback.css">
+    <link rel="stylesheet" href="./css/dialogs.css"><!-- quizator:stylesheets -->
+    <title>{{ labels.app.title }}</title>
+    <script id="quizator-config" type="application/json"><!-- quizator:config --></script>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <a class="brand" href="#accueil" aria-label="{{ labels.app.brand_home }}">
+          <img src="./{{ app.icon.src }}" alt="" width="42" height="42">
+          <span><strong>{{ labels.app.brand_name }}</strong><small>{{ labels.app.brand_tagline }}</small></span>
+        </a>
+        <button id="settings-open" class="settings-button button-secondary" type="button" aria-haspopup="dialog">{{ labels.settings.open }}</button>
+      </header>
+
+      <p id="notice" class="notice" role="alert" hidden></p>
+      <section id="home" class="home" aria-labelledby="home-title">
+        <p class="eyebrow">{{ labels.home.eyebrow }}</p>
+        <h1 id="home-title" tabindex="-1">{{ labels.home.title }}</h1>
+        <p class="home-intro">{{ labels.home.intro }}</p>
+        <div class="overall">
+          <div>
+            <span class="overall-label">{{ labels.home.overall_label }}</span>
+            <strong id="overall-score">{{ labels.home.loading }}</strong>
+            <span id="overall-detail"></span>
+          </div>
+          <a id="play-all" class="primary-link button-primary" href="#question/all" hidden>{{ labels.home.play_all }} <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="home-heading">
+          <h2>{{ labels.home.themes_title }}</h2>
+          <span>{{ labels.home.themes_hint }}</span>
+        </div>
+        <div id="categories" class="category-grid"></div>
+      </section>
+
+      <section id="quiz-page" aria-label="{{ labels.quiz.page_label }}" hidden>
+        <div class="quiz-nav"><a class="button-secondary" href="#accueil">{{ labels.quiz.back }}</a><span id="current-mode"></span></div>
+        <section class="progress" aria-label="{{ labels.quiz.progress_label }}">
+          <div class="progress-copy"><span>{{ labels.quiz.progress_title }} <span class="progress-separator">·</span> <small id="score"></small></span><strong id="progress-count">0 / 0</strong></div>
+          <div class="progress-track"><span id="progress-bar"></span></div>
+        </section>
+
+        <article id="card" class="card" aria-live="polite">
+          <div class="question-panel">
+            <div class="card-heading">
+              <span id="category" class="tag">{{ labels.quiz.loading_category }}</span>
+              <span id="context-label" class="context-label"></span>
+            </div>
+            <h1 id="question" tabindex="-1">{{ labels.quiz.loading_question }}</h1>
+            <div id="image-wrap" class="image-wrap" hidden>
+              <img id="question-image" alt="">
+              <a id="image-credit" class="image-credit" target="_blank" rel="noopener noreferrer" hidden></a>
+            </div>
+            <p id="image-error" role="alert" hidden></p>
+          </div>
+          <div class="answer-panel">
+            <p id="choice-hint" class="choice-hint" hidden>{{ labels.quiz.choice_hint }}</p>
+            <div id="choices" class="choices"></div>
+            <div id="feedback" class="feedback" hidden></div>
+          </div>
+          <div class="actions" aria-live="off">
+            <button id="skip" class="skip button-secondary" type="button" disabled><span>{{ labels.quiz.skip }}<span class="skip-detail">{{ labels.quiz.skip_detail }}</span></span></button>
+            <button id="submit" class="next button-primary" type="button" hidden disabled>{{ labels.quiz.submit }}</button>
+            <button id="next" class="next button-primary" type="button" hidden>{{ labels.quiz.next }} <span aria-hidden="true">→</span></button>
+          </div>
+        </article>
+      </section>
+
+      <dialog id="settings-dialog" aria-labelledby="settings-title">
+        <div class="dialog-heading">
+          <h2 id="settings-title">{{ labels.settings.title }}</h2>
+          <form method="dialog"><button class="dialog-close" aria-label="{{ labels.settings.close }}">×</button></form>
+        </div>
+        <p id="offline" class="offline">{{ labels.offline.pending }}</p>
+        <button id="review" class="dialog-action button-secondary" type="button" disabled>{{ labels.settings.review }}</button>
+        <p class="spoilers">{{ labels.settings.warning }}</p>
+        <footer class="footer">
+          <!-- quizator:credits -->
+          <button id="reset" class="reset" type="button" disabled>{{ labels.settings.reset }}</button>
+        </footer>
+      </dialog>
+
+      <dialog id="sources-dialog" aria-labelledby="sources-title">
+        <div class="dialog-heading">
+          <h2 id="sources-title">{{ labels.sources.title }}</h2>
+          <form method="dialog"><button class="dialog-close" aria-label="{{ labels.settings.close }}">×</button></form>
+        </div>
+        <div id="source-evidence"></div>
+      </dialog>
+    </main>
+    <noscript>{{ labels.app.noscript }}</noscript>
+    <script src="./js/app.js" type="module"></script>
+  </body>
+</html>

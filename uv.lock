@@ -5,13 +5,22 @@ requires-python = ">=3.12"
 [[package]]
 name = "columbo-cards"
 version = "0.1.0"
-source = { virtual = "." }
+source = { editable = "." }
 dependencies = [
+    { name = "quizator" },
     { name = "wikitextparser" },
 ]
 
 [package.metadata]
-requires-dist = [{ name = "wikitextparser", specifier = ">=3.0.0" }]
+requires-dist = [
+    { name = "quizator", editable = "quizator" },
+    { name = "wikitextparser", specifier = ">=3.0.0" },
+]
+
+[[package]]
+name = "quizator"
+version = "0.1.0"
+source = { editable = "quizator" }
 
 [[package]]
 name = "regex"

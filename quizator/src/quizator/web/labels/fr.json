@@ -1,0 +1,93 @@
+{
+  "app": {
+    "title": "Quiz",
+    "short_name": "Quiz",
+    "description": "Un quiz utilisable hors ligne.",
+    "brand_name": "Quiz",
+    "brand_tagline": "Testez vos connaissances",
+    "brand_home": "Accueil du quiz",
+    "noscript": "Ce quiz nécessite JavaScript."
+  },
+  "home": {
+    "eyebrow": "Quiz",
+    "title": "Testez vos connaissances",
+    "intro": "Choisissez un thème et répondez aux questions une par une.",
+    "overall_label": "Votre bilan",
+    "loading": "Chargement…",
+    "play_all": "Toutes les questions",
+    "themes_title": "Choisir un thème",
+    "themes_hint": "Vos bonnes réponses / total",
+    "overall_score": "{correct} / {total} réussies",
+    "overall_detail": "{seen} vues · {new} nouvelles",
+    "category_score": "{correct} / {total} réussies",
+    "load_failed": "Le quiz n'a pas pu être chargé."
+  },
+  "quiz": {
+    "page_label": "Questions",
+    "back": "← Tous les thèmes",
+    "all_questions": "Toutes les questions",
+    "progress_label": "Progression",
+    "progress_title": "Votre progression",
+    "score": "{correct} résolues · {new} nouvelles",
+    "loading_category": "Chargement…",
+    "loading_question": "Chargement des questions…",
+    "choice_hint": "Sélectionnez toutes les bonnes réponses, puis validez.",
+    "skip": "Passer",
+    "skip_detail": " cette question",
+    "submit": "Valider",
+    "next": "Question suivante",
+    "review_done_title": "Révision terminée",
+    "review_done": "Fin de la révision. Vous pouvez reprendre les erreurs restantes.",
+    "category_done_title": "Thème terminé",
+    "category_done": "Toutes les questions de ce thème ont été vues. Révisez vos erreurs ou choisissez un autre thème.",
+    "image_alt": "Image associée à la question.",
+    "image_credit": "{author} · {license} · Source et licence",
+    "image_error": "Image indisponible. Passez cette question sans l'enregistrer."
+  },
+  "feedback": {
+    "correct_prefix": "✅ ",
+    "incorrect_prefix": "❌ ",
+    "correct": [
+      "[Bonne réponse|Exact|Bien joué] !"
+    ],
+    "incorrect": [
+      "La bonne réponse : {answers}"
+    ],
+    "incorrect_multiple": [
+      "Les bonnes réponses : {answers}"
+    ],
+    "answers_separator": " ; ",
+    "show_sources": "Voir l'extrait et les sources"
+  },
+  "sources": {
+    "title": "Extrait et sources",
+    "link": "Source",
+    "document": "Document hors ligne"
+  },
+  "settings": {
+    "open": "Options",
+    "title": "Options",
+    "close": "Fermer",
+    "review": "Revoir mes erreurs",
+    "warning": "",
+    "credits": "Crédits",
+    "reset": "Effacer ma progression",
+    "reset_confirm": "Effacer toutes les réponses déjà données sur cet appareil ?"
+  },
+  "offline": {
+    "pending": "Préparation hors ligne…",
+    "unsupported": "Mode hors ligne non pris en charge",
+    "interrupted": "Préchargement interrompu : rechargez en ligne",
+    "ready": "Disponible hors ligne",
+    "unavailable": "Mode hors ligne indisponible"
+  },
+  "errors": {
+    "storage_unreadable": "Progression illisible ou stockage inaccessible. Cette partie reste en mémoire ; utilisez « Effacer ma progression » pour réinitialiser.",
+    "storage_save": "Sauvegarde impossible sur cet appareil. La partie continue, mais cette progression sera perdue à la fermeture.",
+    "storage_reset": "Le stockage reste inaccessible ; seule la progression en mémoire est réinitialisée.",
+    "route_not_found": "Cette page est introuvable. Choisissez un thème sur la page d'accueil.",
+    "offline": "Impossible de préparer le mode hors ligne. Le quiz reste utilisable en ligne.",
+    "data_status": "Impossible de charger les questions ({status}).",
+    "data_schema": "Version de données invalide. Rechargez le site."
+  }
+}
