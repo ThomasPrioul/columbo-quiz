@@ -11,13 +11,12 @@
   "home": {
     "eyebrow": "Le quiz du lieutenant",
     "title": "À quel point êtes-vous incollable sur Columbo\u00a0?",
-    "intro": "Choisissez un dossier et poursuivez votre enquête, question après question.",
-    "load_failed": "Le dossier n'a pas pu être ouvert."
+    "intro": "Choisissez un thème pour commencer.",
+    "load_failed": "Le quiz n'a pas pu être chargé."
   },
   "quiz": {
-    "progress_title": "Votre enquête",
-    "loading_question": "Chargement du dossier…",
-    "category_done_title": "Dossier parcouru",
+    "loading_question": "Chargement des questions…",
+    "category_done_title": "Thème terminé",
     "image_alt": "Photo de plateau : identifiez le personnage désigné dans la question.",
     "image_error": "Photo indisponible. Passez cette question sans l'enregistrer."
   },
@@ -37,12 +36,12 @@
     "document": "Fiche Markdown (hors ligne)"
   },
   "settings": {
-    "title": "Options de l'enquête",
+    "title": "Options",
     "warning": "Attention : mobiles, coupables et dénouements révélés.",
     "credits": "Wikipédia · CC BY-SA 4.0 · Crédits photos"
   },
   "errors": {
-    "route_not_found": "Ce dossier est introuvable. Choisissez un thème sur la page d'accueil.",
-    "data_status": "Impossible de charger le dossier ({status})."
+    "route_not_found": "Cette page est introuvable. Choisissez un thème sur la page d'accueil.",
+    "data_status": "Impossible de charger les questions ({status})."
   }
 }

@@ -35,7 +35,9 @@
   --font-mono: "Courier New", monospace;
 }
 
-h1 { text-transform: uppercase; }
+.home h1 { text-transform: uppercase; }
+
+.home .eyebrow { display: none; }
 
 .brand strong {
   letter-spacing: -.05em;
