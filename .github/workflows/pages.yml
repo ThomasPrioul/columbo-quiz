@@ -19,6 +19,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          submodules: true
       - uses: astral-sh/setup-uv@v6
       - run: uv sync --frozen
       - run: uv run python -m unittest discover -s quizator/tests -v

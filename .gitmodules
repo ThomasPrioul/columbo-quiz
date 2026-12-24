@@ -1,0 +1,3 @@
+[submodule "quizator"]
+	path = quizator
+	url = https://github.com/ThomasPrioul/Quizator.git

@@ -21,7 +21,7 @@ Avant de terminer une modification documentaire, relis les passages modifiés et
 ## Fonctionnement technique de l’application
 
 Le dépôt sépare un moteur de quiz générique, `quizator/`, et l’application Columbo qui l’utilise.
-Le moteur est un projet Python autonome, destiné à devenir un sous-module Git, et sa documentation pour les agents IA se trouve dans [quizator/.github/skills/quizator/SKILL.md](quizator/.github/skills/quizator/SKILL.md).
+Le moteur est un projet Python autonome utilisé comme sous-module Git, et sa documentation pour les agents IA se trouve dans [quizator/.github/skills/quizator/SKILL.md](quizator/.github/skills/quizator/SKILL.md).
 Le code propre à Columbo se trouve dans `src/columbo/` et son thème dans `src/theme/` (configuration `app.json`, libellés `labels.json`, CSS, polices et logo).
 
 Les exports Wikitext de Wikipédia sont conservés dans `docs/pages wikipedia/` et servent d’entrées à la commande `uv run columbo extract`.
