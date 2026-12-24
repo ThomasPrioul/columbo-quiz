@@ -34,6 +34,18 @@ export function filteredQuestions(questions, mode) {
   return questions.filter((question) => question.categorie === mode);
 }
 
+export function questionsInCategory(questions, category) {
+  return category === null ? questions : questions.filter((question) => question.categorie === category);
+}
+
+export function questionStats(questions, progress) {
+  return {
+    total: questions.length,
+    seen: questions.filter((question) => Object.hasOwn(progress, question.id)).length,
+    correct: questions.filter((question) => progress[question.id]?.correct).length,
+  };
+}
+
 export function pendingQuestions(questions, progress, review = false) {
   return questions.filter((question) => review
     ? progress[question.id]?.correct === false

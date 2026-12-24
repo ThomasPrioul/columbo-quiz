@@ -1,4 +1,4 @@
-import { STORAGE_KEY, readProgress, filteredQuestions, pendingQuestions, shuffled } from "./quiz.mjs";
+import { STORAGE_KEY, readProgress, questionsInCategory, questionStats, pendingQuestions, shuffled } from "./quiz.mjs";
 
 const byId = (id) => document.getElementById(id);
 let quiz;
@@ -8,6 +8,8 @@ let progress = {};
 let queue = [];
 let reviewing = false;
 let storageAvailable = true;
+let category = null;
+let onQuizPage = false;
 
 function warn(message, error) {
   byId("notice").hidden = false;
@@ -23,17 +25,80 @@ try {
 }
 
 function pool() {
-  return filteredQuestions(quiz.questions, byId("mode").value);
+  return questionsInCategory(quiz.questions, category);
 }
 
 function updateProgress() {
   const selected = pool();
-  const seen = selected.filter((question) => Object.hasOwn(progress, question.id)).length;
-  const correct = selected.filter((question) => progress[question.id]?.correct).length;
-  byId("progress-count").textContent = `${seen} / ${selected.length}`;
-  byId("score").textContent = `${correct} résolues · ${selected.length - seen} nouvelles`;
-  byId("progress-bar").style.width = `${selected.length ? 100 * seen / selected.length : 0}%`;
-  byId("review").disabled = pendingQuestions(selected, progress, true).length === 0;
+  const { seen, correct, total } = questionStats(selected, progress);
+  byId("progress-count").textContent = `${seen} / ${total}`;
+  byId("score").textContent = `${correct} résolues · ${total - seen} nouvelles`;
+  byId("progress-bar").style.width = `${total ? 100 * seen / total : 0}%`;
+  byId("review").disabled = pendingQuestions(onQuizPage ? selected : quiz.questions, progress, true).length === 0;
+}
+
+function routeFor(review, selectedCategory) {
+  const type = review ? "revision" : "question";
+  return `#${type}/${selectedCategory === null ? "all" : `category/${encodeURIComponent(selectedCategory)}`}`;
+}
+
+function updateHome() {
+  const { total, seen, correct } = questionStats(quiz.questions, progress);
+  byId("overall-score").textContent = `${correct} / ${total} réussies`;
+  byId("overall-detail").textContent = `${seen} vues · ${total - seen} nouvelles`;
+  byId("play-all").hidden = false;
+  const categories = [...new Set(quiz.questions.map((question) => question.categorie))].sort((a, b) => a.localeCompare(b, "fr"));
+  const cards = categories.map((name) => {
+    const stats = questionStats(questionsInCategory(quiz.questions, name), progress);
+    const link = document.createElement("a");
+    link.className = "category-card";
+    link.href = routeFor(false, name);
+    const title = document.createElement("strong");
+    title.textContent = name;
+    const count = document.createElement("span");
+    count.textContent = `${stats.correct} / ${stats.total} réussies`;
+    const arrow = document.createElement("span");
+    arrow.className = "category-arrow";
+    arrow.setAttribute("aria-hidden", "true");
+    arrow.textContent = "→";
+    link.append(title, count, arrow);
+    return link;
+  });
+  byId("categories").replaceChildren(...cards);
+}
+
+function showRoute() {
+  if (!quiz) return;
+  for (const id of ["settings-dialog", "sources-dialog"]) {
+    if (byId(id).open) byId(id).close();
+  }
+  const parts = location.hash.slice(1).split("/");
+  let selectedCategory = null;
+  let quizRoute = (parts[0] === "question" || parts[0] === "revision") && parts[1] === "all" && parts.length === 2;
+  if ((parts[0] === "question" || parts[0] === "revision") && parts[1] === "category" && parts.length === 3) {
+    try {
+      selectedCategory = decodeURIComponent(parts[2]);
+      quizRoute = quiz.questions.some((question) => question.categorie === selectedCategory);
+    } catch (error) {
+      console.error("Adresse de catégorie invalide.", error);
+    }
+  }
+  if (!quizRoute && location.hash && location.hash !== "#accueil") {
+    warn("Ce dossier est introuvable. Choisissez un thème sur la page d'accueil.");
+  }
+  onQuizPage = quizRoute;
+  category = quizRoute ? selectedCategory : null;
+  byId("home").hidden = quizRoute;
+  byId("quiz-page").hidden = !quizRoute;
+  if (quizRoute) {
+    byId("current-mode").textContent = category ?? "Toutes les questions";
+    startSession(parts[0] === "revision");
+  } else {
+    updateHome();
+    updateProgress();
+    byId("home-title").focus();
+  }
+  window.scrollTo(0, 0);
 }
 
 function saveProgress() {
@@ -73,7 +138,8 @@ function chooseQuestion() {
     byId("category").textContent = reviewing ? "Révision terminée" : "Dossier parcouru";
     byId("question").textContent = reviewing
       ? "Fin de la révision. Vous pouvez reprendre les erreurs restantes."
-      : "Toutes les questions de ce mode ont été vues. Révisez vos erreurs ou changez de dossier.";
+      : "Toutes les questions de ce thème ont été vues. Révisez vos erreurs ou choisissez un autre thème.";
+    byId("question").focus();
     return;
   }
   byId("category").textContent = current.categorie;
@@ -120,24 +186,17 @@ function submitAnswer(selected, answer) {
   heading.tabIndex = -1;
   const detail = document.createElement("p");
   detail.textContent = current.explication;
-  const evidence = document.createElement("blockquote");
-  evidence.textContent = current.preuve;
+  byId("source-evidence").textContent = current.preuve;
   const episode = quiz.episodes.find((item) => item.numero === current.episode);
   byId("episode-label").textContent = `${episode.repere} · ${episode.fr}`;
-  const source = document.createElement("a");
-  source.href = current.source;
-  source.target = "_blank";
-  source.rel = "noopener noreferrer";
-  source.textContent = "Source Wikipédia";
-  const fiche = document.createElement("a");
-  fiche.href = `./${current.fiche}`;
-  fiche.textContent = "Fiche Markdown (hors ligne)";
-  const links = document.createElement("p");
-  links.append(source, " · ", fiche);
-  const sources = document.createElement("details");
-  const summary = document.createElement("summary");
-  summary.textContent = "Voir l'extrait et les sources";
-  sources.append(summary, evidence, links);
+  byId("source-wikipedia").href = current.source;
+  byId("source-fiche").href = `./${current.fiche}`;
+  const sources = document.createElement("button");
+  sources.type = "button";
+  sources.className = "text-button";
+  sources.textContent = "Voir l'extrait et les sources";
+  sources.setAttribute("aria-haspopup", "dialog");
+  sources.addEventListener("click", () => byId("sources-dialog").showModal());
   byId("feedback").append(heading, detail, sources);
   byId("feedback").classList.add(correct ? "correct" : "incorrect");
   byId("feedback").hidden = false;
@@ -155,8 +214,22 @@ byId("question-image").addEventListener("error", () => {
 });
 byId("next").addEventListener("click", chooseQuestion);
 byId("skip").addEventListener("click", chooseQuestion);
-byId("mode").addEventListener("change", () => startSession());
-byId("review").addEventListener("click", () => startSession(true));
+window.addEventListener("hashchange", showRoute);
+byId("settings-open").addEventListener("click", () => byId("settings-dialog").showModal());
+for (const id of ["settings-dialog", "sources-dialog"]) {
+  byId(id).addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      event.preventDefault();
+      byId(id).close();
+    }
+  });
+}
+byId("review").addEventListener("click", () => {
+  byId("settings-dialog").close();
+  const route = routeFor(true, onQuizPage ? category : null);
+  if (location.hash === route) startSession(true);
+  else location.hash = route;
+});
 byId("reset").addEventListener("click", () => {
   if (!quiz || !confirm("Effacer toutes les réponses déjà données sur cet appareil ?")) return;
   try {
@@ -168,7 +241,11 @@ byId("reset").addEventListener("click", () => {
   }
   progress = {};
   saveProgress();
-  startSession();
+  if (onQuizPage) {
+    const route = routeFor(false, category);
+    if (location.hash === route) startSession();
+    else location.hash = route;
+  } else updateHome();
 });
 
 async function prepareOffline() {
@@ -213,12 +290,11 @@ async function init() {
     if (quiz.schema !== 1 || !Array.isArray(quiz.questions) || !quiz.questions.length) {
       throw new Error("Version de données invalide. Rechargez le site.");
     }
-    for (const id of ["mode", "reset", "skip"]) byId(id).disabled = false;
-    startSession();
+    for (const id of ["reset", "skip"]) byId(id).disabled = false;
+    showRoute();
     await prepareOffline();
   } catch (error) {
-    byId("question").textContent = "Le dossier n'a pas pu être ouvert.";
-    byId("category").textContent = "Erreur";
+    byId("overall-score").textContent = "Le dossier n'a pas pu être ouvert.";
     warn(error.message, error);
   }
 }

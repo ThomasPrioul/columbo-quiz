@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 
 import {
-  STORAGE_KEY, filteredQuestions, pendingQuestions, readProgress, shuffled,
+  STORAGE_KEY, filteredQuestions, pendingQuestions, questionStats, questionsInCategory, readProgress, shuffled,
 } from "../web/quiz.mjs";
 
 function storage(initial = {}) {
@@ -42,6 +42,18 @@ test("filters modes and reviews only incorrectly answered questions", () => {
     "mobile-01": { correct: false, attempts: 1 },
     "vo-01": { correct: true, attempts: 1 },
   }, true).map((item) => item.id), ["mobile-01"]);
+});
+
+test("reports correct and seen totals globally and for exact categories", () => {
+  const questions = [
+    { id: "one", categorie: "Photos de plateau" },
+    { id: "two", categorie: "Photos de plateau" },
+    { id: "three", categorie: "Titres" },
+  ];
+  const progress = { one: { correct: true, attempts: 1 }, three: { correct: false, attempts: 1 } };
+  assert.deepEqual(questionStats(questionsInCategory(questions, null), progress), { total: 3, seen: 2, correct: 1 });
+  assert.deepEqual(questionStats(questionsInCategory(questions, "Photos de plateau"), progress), { total: 2, seen: 1, correct: 1 });
+  assert.deepEqual(questionStats(questionsInCategory(questions, "Photos"), progress), { total: 0, seen: 0, correct: 0 });
 });
 
 test("shuffles a copy with deterministic Fisher–Yates boundaries", () => {

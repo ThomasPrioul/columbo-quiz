@@ -60,8 +60,9 @@ et leur source. `dist/credits.md` regroupe ces crédits.
 
 ## Identité visuelle
 
-L'interface associe fond beige d'imperméable (`#e8e1d3`), fiches de carnet
-(`#f5f2eb`), encre anthracite, olive et accent rouille. Les polices embarquées
+L'interface associe fond beige d'imperméable (`#e8e1d3`), boutons clairs
+(`#f5f2eb`), encre anthracite, olive et accent rouille. Les bordures épaisses
+des boutons et les tons chauds évoquent les graphismes des années 1970. Les polices embarquées
 sont des alternatives libres aux caractères évoqués : Archivo Black pour les
 sans-serif grasses étendues, Arimo italique pour Helvetica Neue Oblique, et
 Besley pour Clarendon. Les repères utilisent une police de machine à écrire.
@@ -74,10 +75,12 @@ Le thème suit automatiquement la préférence claire ou sombre du système via
 
 ## Application et publication
 
-Le quiz propose les dossiers « Enquêtes », « Photos », titres, repères et toutes
-les questions, avec progression, score, explication sourcée et révision des
-erreurs. Les options de dossier et la révision se trouvent sous la question ;
-sur mobile, l'action pour passer ou continuer reste accessible en bas de l'écran.
+L'accueil présente le bilan global et le nombre de bonnes réponses par thème.
+Chaque thème ouvre ses questions ; « Toutes les questions » réunit tous les
+thèmes. Les options et les sources s'ouvrent dans des fenêtres modales ; la
+révision reprend les erreurs du thème en cours, ou de tous les thèmes depuis
+l'accueil. Sur mobile, les réponses et l'action pour passer ou continuer sont
+rapprochées du bas de l'écran lorsque la hauteur disponible le permet.
 La progression est conservée localement ; les anciennes réponses sont
 migrées vers le nouveau format. Le service worker précharge le site, les fiches,
 les archives et les images, et son cache est versionné à chaque build.
