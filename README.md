@@ -62,13 +62,15 @@ et leur source. `dist/credits.md` regroupe ces crédits.
 
 L'interface associe fond beige d'imperméable (`#e8e1d3`), boutons clairs
 (`#f5f2eb`), encre anthracite, olive et accent rouille. Les bordures épaisses
-des boutons et les tons chauds évoquent les graphismes des années 1970. Les polices embarquées
-sont des alternatives libres aux caractères évoqués : Archivo Black pour les
-sans-serif grasses étendues, Arimo italique pour Helvetica Neue Oblique, et
-Besley pour Clarendon. Les repères utilisent une police de machine à écrire.
-Les polices et leurs licences SIL Open Font License sont dans `web/fonts/` ;
-elles sont incluses dans le site et disponibles hors ligne. L'application
-utilise directement `web/logo.jpg`.
+des boutons et les tons chauds évoquent les graphismes des années 1970.
+Folio BQ Bold Extended est réservée aux titres principaux, en capitales. Arimo
+est utilisée pour les textes et réponses, Besley pour les titres secondaires,
+Archivo Black pour la marque et une police de machine à écrire pour les repères.
+Le nom de l'épisode apparaît en jaune sur fond sombre après la réponse. Les
+polices sont dans `web/fonts/`, incluses dans le site et disponibles hors ligne ;
+les licences SIL Open Font License d'Arimo, Besley et Archivo Black y figurent.
+Les conditions de redistribution de Folio restent à documenter avant publication.
+L'application utilise directement `web/logo.jpg`.
 Les couleurs, polices et états des composants sont définis dans `web/styles.css`.
 Le thème suit automatiquement la préférence claire ou sombre du système via
 `color-scheme` et `light-dark()`, en conservant les tons chauds dans les deux modes.
