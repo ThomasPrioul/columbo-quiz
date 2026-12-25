@@ -25,7 +25,8 @@ jobs:
       - run: uv sync --frozen
       - run: uv run python -m unittest discover -s quizator/tests -v
       - run: uv run python -m unittest discover -s tests -v
-      - run: node --test quizator/tests/
+      - run: node --test
+        working-directory: quizator
       - run: uv run columbo build
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
