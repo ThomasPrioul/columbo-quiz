@@ -93,6 +93,9 @@ def quiz_question(question: dict, by_number: dict[int, dict]) -> dict:
     excerpts += [(by_number[item["episode"]], item["text"]) for item in question.get("extra_evidence", [])]
     result = {key: question[key] for key in ("id", "episode", "category", "level", "question", "choices", "answer", "explanation")}
     result["context"] = f"{episode_reference(episode)} · {episode['fr']}"
+    answers = question["answer"] if isinstance(question["answer"], list) else [question["answer"]]
+    if all(normal(episode["fr"]) != normal(answer) for answer in answers):
+        result["context_before_answer"] = episode["fr"]
     if question.get("image"):
         result["image"] = question["image"]
     result["sources"] = [

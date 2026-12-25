@@ -164,6 +164,136 @@ Pour les questions à plusieurs réponses, chaque épisode correct est sourcé.
       {"episode": 67, "text": "Patrick McGoohan (Eric Prince)"},
       {"episode": 37, "text": "Patrick McGoohan réalisateur de l'épisode"}
     ]
+  },
+  {
+    "id": "acteur-leslie-williams-02",
+    "episode": 2,
+    "category": "Acteurs",
+    "question": "Quelle actrice interprète Leslie Williams, l'assassin de « Rançon pour un homme mort » ?",
+    "answer": "Lee Grant",
+    "choices": ["Lee Grant", "Anne Baxter", "Susan Clark", "Trish Van Devere"],
+    "explanation": "Lee Grant incarne l'avocate Leslie Williams.",
+    "evidence": "Lee Grant (VF : Perrette Pradier ; Céline Monsarrat) : Leslie Williams"
+  },
+  {
+    "id": "acteur-jim-ferris-03",
+    "episode": 3,
+    "category": "Acteurs",
+    "question": "Quel acteur joue Jim Ferris, la victime du « Livre témoin » ?",
+    "answer": "Martin Milner",
+    "choices": ["Martin Milner", "James Gregory", "John Kerr", "Forrest Tucker"],
+    "explanation": "Martin Milner interprète Jim Ferris, le partenaire de Ken Franklin.",
+    "evidence": "Martin Milner (Jim Ferris)"
+  },
+  {
+    "id": "acteur-roger-dutton-05",
+    "episode": 5,
+    "category": "Acteurs",
+    "question": "Quel acteur interprète le colonel Roger Dutton, la victime de « Poids mort » ?",
+    "answer": "John Kerr",
+    "choices": ["John Kerr", "Martin Milner", "Richard Anderson", "James Gregory"],
+    "explanation": "John Kerr joue le colonel Roger Dutton.",
+    "evidence": "John Kerr : colonel Roger Dutton"
+  },
+  {
+    "id": "acteur-beth-chadwick-07",
+    "episode": 7,
+    "category": "Acteurs",
+    "question": "Quelle actrice joue Beth Chadwick, l'assassin de « Attente » ?",
+    "answer": "Susan Clark",
+    "choices": ["Susan Clark", "Anne Baxter", "Lee Grant", "Trish Van Devere"],
+    "explanation": "Susan Clark interprète Beth Chadwick.",
+    "evidence": "Susan Clark (Beth Chadwick)"
+  },
+  {
+    "id": "acteur-roger-stanford-08",
+    "episode": 8,
+    "category": "Acteurs",
+    "question": "Quel acteur interprète Roger Stanford, l'assassin de « Accident » ?",
+    "answer": "Roddy McDowall",
+    "choices": ["Roddy McDowall", "Martin Landau", "James Gregory", "Robert Conrad"],
+    "explanation": "Roddy McDowall joue le chimiste Roger Stanford.",
+    "evidence": "Roddy McDowall (Roger Stanford)"
+  },
+  {
+    "id": "acteur-david-buckner-08",
+    "episode": 8,
+    "category": "Acteurs",
+    "question": "Quel acteur joue David Buckner, la victime de « Accident » ?",
+    "answer": "James Gregory",
+    "choices": ["James Gregory", "Roddy McDowall", "John Kerr", "Forrest Tucker"],
+    "explanation": "James Gregory interprète David Buckner, l'oncle de Roger Stanford.",
+    "evidence": "James Gregory (David Buckner)"
+  },
+  {
+    "id": "acteur-bryce-chadwick-07",
+    "episode": 7,
+    "category": "Acteurs",
+    "question": "Quel acteur interprète Bryce Chadwick, la victime de « Attente » ?",
+    "answer": "Richard Anderson",
+    "choices": ["Richard Anderson", "John Kerr", "Paul Stewart", "James Gregory"],
+    "explanation": "Richard Anderson joue Bryce Chadwick.",
+    "evidence": "Richard Anderson (Bryce Chadwick)"
+  },
+  {
+    "id": "acteur-bo-williamson-09",
+    "episode": 9,
+    "category": "Acteurs",
+    "question": "Quel acteur joue Bo Williamson, la victime d'« Une ville fatale » ?",
+    "answer": "Forrest Tucker",
+    "choices": ["Forrest Tucker", "James Gregory", "Martin Milner", "Paul Stewart"],
+    "explanation": "Forrest Tucker interprète Bo Williamson, l'entrepreneur texan.",
+    "evidence": "Forrest Tucker (Bo Williamson)"
+  },
+  {
+    "id": "acteur-nora-chandler-14",
+    "episode": 14,
+    "category": "Acteurs",
+    "question": "Quelle actrice interprète Nora Chandler, l'assassin de « Requiem pour une star » ?",
+    "answer": "Anne Baxter",
+    "choices": ["Anne Baxter", "Susan Clark", "Lee Grant", "Trish Van Devere"],
+    "explanation": "Anne Baxter joue l'actrice Nora Chandler.",
+    "evidence": "Anne Baxter (Nora Chandler)"
+  },
+  {
+    "id": "acteur-clifford-paris-17",
+    "episode": 17,
+    "category": "Acteurs",
+    "question": "Quel acteur joue Clifford Paris, la victime de « Double choc » ?",
+    "answer": "Paul Stewart",
+    "choices": ["Paul Stewart", "John Kerr", "Richard Anderson", "Forrest Tucker"],
+    "explanation": "Paul Stewart interprète Clifford Paris, l'oncle des jumeaux.",
+    "evidence": "Paul Stewart (Clifford Paris)"
+  },
+  {
+    "id": "acteur-adrian-carsini-19",
+    "episode": 19,
+    "category": "Acteurs",
+    "question": "Quel acteur incarne Adrian Carsini, l'assassin de « Quand le vin est tiré » ?",
+    "answer": "Donald Pleasence",
+    "choices": ["Donald Pleasence", "Patrick McGoohan", "Jack Cassidy", "Robert Culp"],
+    "explanation": "Donald Pleasence joue l'œnologue Adrian Carsini.",
+    "evidence": "Donald Pleasence (Adrian Carsini)"
+  },
+  {
+    "id": "acteur-tommy-brown-24",
+    "episode": 24,
+    "category": "Acteurs",
+    "question": "Quel chanteur interprète Tommy Brown, l'assassin du « Chant du cygne » ?",
+    "answer": "Johnny Cash",
+    "choices": ["Johnny Cash", "William Shatner", "Patrick McGoohan", "Jack Cassidy"],
+    "explanation": "Johnny Cash tient le rôle du chanteur country Tommy Brown.",
+    "evidence": "Johnny Cash (Tommy Brown)"
+  },
+  {
+    "id": "acteur-kay-freestone-43",
+    "episode": 43,
+    "category": "Acteurs",
+    "question": "Quelle actrice joue Kay Freestone, l'assassin de « Meurtre parfait » ?",
+    "answer": "Trish Van Devere",
+    "choices": ["Trish Van Devere", "Lainie Kazan", "Anne Baxter", "Susan Clark"],
+    "explanation": "Trish Van Devere interprète Kay Freestone, l'assistante de post-production.",
+    "evidence": "Trish Van Devere (Kay Freestone)"
   }
 ]
 ```

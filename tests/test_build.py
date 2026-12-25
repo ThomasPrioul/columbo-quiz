@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from columbo.build import build, validate_questions
+from columbo.build import build, quiz_question, validate_questions
 from quizator import json_blocks
 
 from columbo.corpus import load_episodes
@@ -25,9 +25,7 @@ class BuildTests(unittest.TestCase):
 
             data = json.loads((output / "data.json").read_text("utf-8"))
             self.assertEqual(len(data["episodes"]), 69)
-            self.assertEqual(len(data["questions"]), 297)
-            self.assertEqual(len({question["id"] for question in data["questions"]}), 297)
-            self.assertEqual(len([question for question in data["questions"] if question["level"] == "Enquête"]), 92)
+            self.assertEqual(len({question["id"] for question in data["questions"]}), len(data["questions"]))
             questions = {question["id"]: question for question in data["questions"]}
             authored_questions = {}
             for path in (content / "questions").glob("*.md"):
@@ -46,7 +44,9 @@ class BuildTests(unittest.TestCase):
             self.assertEqual(questions["saison-12"]["sources"][0]["document"], "fiches/12.md")
             page = (output / "index.html").read_text("utf-8")
             self.assertIn("<title>Encore une question… · Columbo</title>", page)
+            self.assertIn('<img class="brand-logo" src="./Columbo-Logo.svg" alt="">', page)
             self.assertIn('href="./css/theme.css"', page)
+            self.assertTrue((output / "Columbo-Logo.svg").is_file())
             self.assertFalse((output / "obsolete.txt").exists())
             self.assertTrue((output / "sources" / "Saison_6_de_Columbo.md").is_file())
             self.assertTrue((output / "fiches" / "38.md").is_file())
@@ -59,6 +59,7 @@ class BuildTests(unittest.TestCase):
             self.assertNotIn("__VERSION__", worker)
             self.assertNotIn("__ASSETS__", worker)
             self.assertIn("fiches/38.md", worker)
+            self.assertIn("Columbo-Logo.svg", worker)
             self.assertIn("medias/commons-", worker)
             self.assertIn("fonts/FolioBQ-BoldExtended.otf", worker)
             self.assertIn("fonts/ArchivoBlack-Regular.ttf", worker)
@@ -109,6 +110,23 @@ class BuildTests(unittest.TestCase):
         for evidence in ([{"episode": 22, "text": "texte absent"}], [{"episode": 999, "text": "Jack Cassidy"}], "invalide"):
             with self.subTest(evidence=evidence), self.assertRaises(ValueError):
                 validate_questions([question | {"extra_evidence": evidence}], episodes)
+
+    def test_episode_context_is_hidden_when_it_reveals_an_answer(self):
+        episode = next(item for item in load_episodes() if item["numero"] == 3)
+        question = {
+            "id": "test", "episode": 3, "category": "Titres", "level": "Repérage",
+            "question": "Question ?", "choices": ["A", "B", "C", "D"],
+            "answer": "Autre réponse", "explanation": "Explication", "evidence": "Extrait",
+        }
+        by_number = {3: episode}
+        visible = quiz_question(question, by_number)
+        self.assertEqual(visible["context_before_answer"], episode["fr"])
+        self.assertEqual(visible["context"], f"S01E01 · {episode['fr']}")
+        for answer in (episode["fr"].upper(), ["Autre réponse", episode["fr"]]):
+            with self.subTest(answer=answer):
+                hidden = quiz_question(question | {"answer": answer}, by_number)
+                self.assertNotIn("context_before_answer", hidden)
+                self.assertEqual(hidden["context"], visible["context"])
 
 if __name__ == "__main__":
     unittest.main()

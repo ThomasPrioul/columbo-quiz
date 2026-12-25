@@ -3,13 +3,6 @@
 ```json
 [
   {
-    "id": "vf-magnetoscope-38", "episode": 38, "category": "Vrai / faux",
-    "question": "« Deux en un » : le magnétoscope de Fowler coûte la même somme dans la VO et la VF.",
-    "answer": "Faux", "choices": ["Vrai", "Faux"],
-    "explanation": "La fiche donne 3 000 dollars en VO contre 2 000 dollars en VF.",
-    "evidence": "3000 $ (mais seulement 2000 $ dans la version française)"
-  },
-  {
     "id": "coiffeur-39", "episode": 39, "category": "Vrai / faux",
     "question": "« Meurtre à l'ancienne » : un inspecteur doit payer le coiffeur et la manucure de Columbo.",
     "answer": "Vrai", "choices": ["Vrai", "Faux"],

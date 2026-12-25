@@ -2,6 +2,7 @@
 :root {
   --color-background: light-dark(#e8e1d3, #24231f);
   --color-surface: light-dark(#f5f2eb, #2e2d28);
+  --color-button-background: light-dark(#f5f2eb, #403f36);
   --color-text: light-dark(#1e2022, #eee8dc);
   --color-muted: light-dark(#53584f, #bbbcae);
   --color-secondary: light-dark(#454d3f, #bdc5aa);
@@ -19,9 +20,9 @@
   --color-notice-background: light-dark(#f6e5df, #492e28);
   --color-feedback-background: light-dark(#e9e3d6, #3c382f);
   --color-image-background: light-dark(#e5dfd3, #25241f);
-  --color-choice-background: light-dark(#fffdf8, #35342e);
-  --color-choice-border: light-dark(#a79e8e, #807767);
-  --color-choice-shadow: light-dark(#867b69, #a49b88);
+  --color-choice-background: light-dark(#fffdf8, #403f36);
+  --color-choice-border: light-dark(#a79e8e, #b0a694);
+  --color-choice-shadow: light-dark(#867b69, #938b7a);
   --color-choice-hover: light-dark(#f2e7d7, #493b30);
   --color-choice-selected: light-dark(#e4e9dc, #3c4938);
   --color-choice-letter-border: light-dark(#938a7b, #978d7b);
@@ -30,7 +31,7 @@
   --color-backdrop: #171612aa;
   --font-title: "Folio", "Arial Black", sans-serif;
   --font-display: "Besley", Georgia, serif;
-  --font-brand: "Archivo Black", "Arial Black", sans-serif;
+  --font-brand: "Folio", "Arial Black", sans-serif;
   --font-body: "Arimo", Arial, sans-serif;
   --font-mono: "Courier New", monospace;
 }
@@ -42,4 +43,16 @@
 .brand strong {
   letter-spacing: -.05em;
   text-transform: uppercase;
+}
+
+.card-heading { justify-content: flex-start; }
+
+.context-label:not(:empty) {
+  flex-basis: auto;
+  padding: 5px 8px;
+  border-radius: var(--radius-small);
+  font-family: var(--font-body);
+  font-size: .875rem;
+  letter-spacing: normal;
+  text-transform: none;
 }
