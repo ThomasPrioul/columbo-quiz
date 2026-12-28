@@ -118,7 +118,7 @@ def photo_coverage(episodes: list[dict], linked: dict[int, set]) -> str:
     coverage += "Photos rattachées après vérification : " + ", ".join(
         episode_reference(episode) for episode in episodes if episode["numero"] in (17, 22, 25, 29)
     ) + ". Portraits génériques non substitués aux scènes.\n\n"
-    coverage += "Les fichiers manquants ne bloquent pas le quiz. Pour ajouter une capture autorisée, voir le README (medias/captures.json).\n\n"
+    coverage += "Les fichiers manquants ne bloquent pas le quiz. Pour ajouter une capture autorisée, suivez la procédure du [README](../README.md), section « Ajouter une capture autorisée ».\n\n"
     coverage += "Détenir un épisode ne donne pas automatiquement le droit de publier ses captures.\n\n"
     coverage += "".join(f"- [ ] {episode_reference(episode)} — {episode['fr']}\n" for episode in missing)
     return coverage

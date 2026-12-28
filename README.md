@@ -29,6 +29,25 @@ Les textes adaptés de Wikipédia sont attribués sous CC BY-SA 4.0 et les pages
 
 Les images affichent leur attribution et leur source, et `dist/credits.md` regroupe ces crédits.
 
+### Ajouter une capture autorisée
+
+Placez le fichier image dans `medias/` et ajoutez une entrée dans `medias/captures.json`, au même format de crédits que `medias/commons.json`.
+Chaque entrée doit fournir `file`, `author`, `license` et une URL `source` en HTTPS.
+Ajoutez aussi `license_url` en HTTPS, sauf pour une image du domaine public ou sous CC0.
+La clé de l’entrée sert de nom d’image à référencer dans la fiche d’épisode, dans `images`, ou dans une question, dans `image`.
+
+```json
+{
+  "Nom de la capture.jpg": {
+    "file": "capture-episode.jpg",
+    "author": "Nom de l’auteur",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://exemple.org/licence",
+    "source": "https://exemple.org/source"
+  }
+}
+```
+
 ## Fonctionnement technique
 
 Le quiz repose sur quizator, un moteur de quiz générique décrit dans [quizator/README.md](quizator/README.md), et le code propre à Columbo se trouve dans `src/`.

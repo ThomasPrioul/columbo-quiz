@@ -2,7 +2,7 @@
 
 Photos rattachées après vérification : S02E08, S03E05, S03E08, S04E04. Portraits génériques non substitués aux scènes.
 
-Les fichiers manquants ne bloquent pas le quiz. Pour ajouter une capture autorisée, voir le README (medias/captures.json).
+Les fichiers manquants ne bloquent pas le quiz. Pour ajouter une capture autorisée, suivez la procédure du [README](../README.md), section « Ajouter une capture autorisée ».
 
 Détenir un épisode ne donne pas automatiquement le droit de publier ses captures.
 
