@@ -47,12 +47,15 @@
 
 .card-heading { justify-content: flex-start; }
 
+.context-label {
+  font-family: var(--font-title);
+  text-transform: uppercase;
+}
+
 .context-label:not(:empty) {
   flex-basis: auto;
   padding: 5px 8px;
   border-radius: var(--radius-small);
-  font-family: var(--font-body);
   font-size: .875rem;
   letter-spacing: normal;
-  text-transform: none;
 }

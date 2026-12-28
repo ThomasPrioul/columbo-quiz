@@ -38,7 +38,7 @@
   "settings": {
     "title": "Options",
     "warning": "Attention : mobiles, coupables et dénouements révélés.",
-    "credits": "Wikipédia · CC BY-SA 4.0 · Crédits photos"
+    "credits": "Wikipédia - CC BY-SA 4.0 - Crédits photos"
   },
   "errors": {
     "route_not_found": "Cette page est introuvable. Choisissez un thème sur la page d'accueil.",
