@@ -43,7 +43,7 @@ class BuildTests(unittest.TestCase):
             self.assertEqual(questions["saison-12"]["context"], "S02E03 · Le grain de sable")
             self.assertEqual(questions["saison-12"]["sources"][0]["document"], "fiches/12.md")
             page = (output / "index.html").read_text("utf-8")
-            self.assertIn("<title>Encore une question… · Columbo</title>", page)
+            self.assertIn("<title>Encore une question…</title>", page)
             self.assertIn('<img class="brand-logo" src="./Columbo-Logo.svg" alt="">', page)
             self.assertIn('href="./css/theme.css"', page)
             self.assertTrue((output / "Columbo-Logo.svg").is_file())
